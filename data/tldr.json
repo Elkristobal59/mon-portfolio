@@ -1,6 +1,83 @@
 {
     "editions": [
         {
+            "date": "2026-11-23",
+            "articles": [
+                {
+                    "titre": "L'Évolution de l'IA chez Booking.com : La Véritable Histoire",
+                    "resume": "L'évolution de l'IA chez Booking.com repose sur des réécritures d'infrastructure pour gérer la mise à l'échelle. L'entreprise gère des centaines de modèles et des milliards de prédictions quotidiennes, soulignant l'importance de la lignée des données et d'une stratégie de migration 'supprimer d'abord' pour réduire les risques.",
+                    "lien": "https://www.infoq.com/presentations/bookingcom-ml-data-platform-evolution?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Analyse Agentique en Libre-Service chez Mews, Partie I : Fondations des Données",
+                    "resume": "Mews a permis à près de 500 employés d'utiliser des agents IA pour répondre à leurs questions de données, réduisant ainsi la charge des analystes. Ces agents s'appuient sur des définitions de métriques partagées et signalent les données non certifiées.",
+                    "lien": "https://elliotip04.substack.com/p/self-service-agentic-analytics-part?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Comment nous avons mis à l'échelle l'agrégation de métriques chez Datadog",
+                    "resume": "Datadog a optimisé l'agrégation de métriques en déplaçant l'état durable vers le stockage. La nouvelle architecture, avec RocksDB et le stockage blob, permet aux travailleurs de reprendre au fil de l'eau, mais transfère la complexité de réconciliation au stockage et aux requêtes.",
+                    "lien": "https://www.datadoghq.com/blog/engineering/how-we-scaled-metrics-aggregation/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Quand un Lakehouse Échoue : Reconstruire l'Intégrité des Données",
+                    "resume": "Deux articles IEEE abordent la fiabilité des pipelines lakehouse en cas de défaillance, explorant les architectures résilientes, la reprise d'intégrité et l'ETL assisté par IA avec auto-réparation. L'automatisation exige une reproductibilité prouvée de la récupération, de la gouvernance et de la validation.",
+                    "lien": "https://thedatascientist.com/when-a-lakehouse-fails-rebuilding-data-integrity-and-pipeline-trust?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "L'Autonomie en Ingénierie des Données : Les Agents IA Construisent des Pipelines dlt",
+                    "resume": "Des agents IA peuvent désormais créer, exécuter et réparer des pipelines de données 'dlt' de manière autonome, avec Claude Code initiant 92% d'entre eux. dltHub a recensé 28 000 sources de données personnalisées, contre environ 700 connecteurs classiques.",
+                    "lien": "https://dlthub.com/blog/data-engineering-autonomy-moment?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Quand peut-on déployer avec des évaluations hors ligne ?",
+                    "resume": "Spotify démontre que le déploiement de fonctionnalités IA basé uniquement sur des évaluations hors ligne est risqué. Cela n'est fiable que sous des hypothèses difficiles à vérifier, et le bruit peut masquer la véritable corrélation entre les évaluations hors ligne et la performance en ligne.",
+                    "lien": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "OpenMetadata 2.1 : le Contexte Sémantique comme Préoccupation Open-Source",
+                    "resume": "OpenMetadata 2.1 transforme le catalogue open-source en une couche de contexte sémantique. La version importe les définitions de métriques, ajoute des hiérarchies et une lignée détaillée, et expose un graphe de connaissances RDF via MCP.",
+                    "lien": "https://blog.open-metadata.org/announcing-openmetadata-2-1-your-business-definitions-in-the-context-graph-54c65a6c6749?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "PostgreSQL 19 : Moins de Friction, Plus de Contrôle",
+                    "resume": "Ce tour interactif explore les nouvelles fonctionnalités de PostgreSQL 19 dans un environnement sandbox. Il couvre IGNORE NULLS, les insertions 'get-or-create', l'export JSON, les transformations JSONPath, et la soustraction de plages, ainsi que des conseils sur le planificateur et la réplication.",
+                    "lien": "https://certuvia.com/blog/postgres-19?utm_source=tldrdata",
+                    "categorie": "Tutoriel"
+                },
+                {
+                    "titre": "PostgreSQL 19 est Sorti !",
+                    "resume": "PostgreSQL 19 permet de libérer de l'espace disque sans bloquer les opérations et offre un meilleur contrôle sur les plans de requête. Il facilite également la réplication logique, la lecture des écritures récentes depuis les serveurs de secours, et l'insertion/récupération de lignes en une seule requête.",
+                    "lien": "https://www.postgresql.org/about/news/postgresql-19-released-3449/?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Introduction aux Cahiers Grafana (Grafana Notebooks)",
+                    "resume": "Les Cahiers Grafana intègrent graphiques, requêtes et découvertes de Grafana Assistant dans un document partageable. Ils permettent aux analystes de présenter clairement leurs conclusions sur un incident, y compris les hypothèses encore en suspens.",
+                    "lien": "https://grafana.com/blog/bring-charts-queries-and-context-into-one-shareable-document-introducing-grafana-notebooks/?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "Votre plus grand locataire exécute le plan d'un autre",
+                    "resume": "Les requêtes préparées peuvent amener PostgreSQL à utiliser des plans d'exécution génériques inefficaces pour les locataires atypiques. Il est crucial d'observer les déséquilibres multi-locataires et d'envisager des plans personnalisés ou de repenser les index et les requêtes.",
+                    "lien": "https://boringsql.com/posts/planner-cost-and-buffers?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Projet Chaperone : Encadrement des Agents IA pour Prévenir les Dérives",
+                    "resume": "Le Projet Chaperone est un cadre open-source qui impose des vérifications de politiques aux agents IA avant et pendant l'exécution. Il modélise les règles de flux de données, d'action, de sortie et de réseau pour bloquer les opérations risquées tout en permettant les flux sûrs.",
+                    "lien": "https://appliedingenuity.substack.com/p/project-chaperone-a-rule-enforcing?utm_source=tldrdata",
+                    "categorie": "Tool"
+                }
+            ]
+        },
+        {
             "date": "2026-11-19",
             "articles": [
                 {
@@ -690,83 +767,6 @@
                     "resume": "Le package open source `dbt_iterative_snapshot` de Mercedes-Benz pour Databricks traite les lots chronologiquement et répare automatiquement les enregistrements historiques en cas d'arrivée de données tardives.",
                     "lien": "https://blog.dataengineerthings.org/dbt-snapshots-cant-handle-late-data-so-we-built-one-that-can-ef107cc9e02e?utm_source=tldrdata",
                     "categorie": "Deep Dive"
-                }
-            ]
-        },
-        {
-            "date": "2026-10-19",
-            "articles": [
-                {
-                    "titre": "Sous le capot, hors du chemin critique : Comment D1 scale à des millions de bases de données",
-                    "resume": "Cloudflare D1, une plateforme SQLite serverless, gère le trafic de requêtes en périphérie tandis que son plan de contrôle gère des millions de bases. Sa conception isole la coordination centrale du chemin de données pour une haute disponibilité.",
-                    "lien": "https://blog.cloudflare.com/d1-control-plane/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Un graphe n'a pas de centre",
-                    "resume": "Les outils de graphe devraient fournir des vues ciblées plutôt que de vastes sous-graphes. La clé est de rendre la portée explicite via des vues nommées et des points de navigation contrôlés, améliorant ainsi l'auditabilité et la cohérence.",
-                    "lien": "https://inferenceengineer.substack.com/p/on-holons-and-focus?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "La pile de données auto-organisatrice",
-                    "resume": "Une architecture proposée pour des plateformes de données autonomes, basée sur des actifs logiques stables et des définitions sémantiques persistantes. Un runtime synthétise et gère les pipelines physiques, avec une vérification indépendante des invariants métier.",
-                    "lien": "https://www.dataengineeringweekly.com/p/the-self-organizing-data-stack?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Quel LLM pour vos analyses agentiques ? Précision vs. coût de Claude, Gemini et GPT",
-                    "resume": "Opus offre les meilleurs rapports analytiques mais est plus cher. Le routage par tâche optimise qualité et coût : Sonnet pour métriques, Gemini Flash pour analyses guidées et Opus pour investigations profondes.",
-                    "lien": "https://trangntr.substack.com/p/which-llm-should-run-your-agentic?utm_source=tldrdata",
-                    "categorie": "Tutoriel"
-                },
-                {
-                    "titre": "L'ingénierie des données est le problème d'invalidation de cache",
-                    "resume": "Les gros jobs Spark et Ray ont un feedback lent pour le codage autonome. Les ingénieurs restent responsables. La solution : tests représentatifs, garde-fous de coûts et revue humaine là où les pipelines manquent de feedback rapide.",
-                    "lien": "https://www.ssp.sh/blog/cache-invalidation-problem-data-engineering/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "prompt_jev() fonctionne désormais sur les images",
-                    "resume": "La fonction prompt_jev() de MotherDuck analyse maintenant les images directement en SQL, fournissant des réponses structurées et des scores de confiance. Elle a traité 1010 photos pour 0,06 $ avec 90,2 % de précision.",
-                    "lien": "https://motherduck.com/blog/motherduck-announce-jev-image/?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Stockage différentiel pour DuckDB",
-                    "resume": "duckdb-differential introduit des workflows de contrôle de version dans DuckDB : snapshots, voyage dans le temps, branches et clonage via SQL. Il permet de préserver des états de base de données fiables pour les tests et la reproduction.",
-                    "lien": "https://tobilg.com/posts/differential-storage-for-duckdb?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Présentation de Timestral",
-                    "resume": "Les modèles Timestral de Mistral prévoient des séries temporelles multiples, estiment l'incertitude et intègrent des intrants futurs. Ils fonctionnent sur CPU sans entraînement spécifique et surpassent leurs concurrents sur plusieurs benchmarks.",
-                    "lien": "https://mistral.ai/news/timestral/?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Version 3.1 de Tempo : Kafka, rédaction de traces et métriques TraceQL",
-                    "resume": "Grafana Tempo 3.1 facilite le traçage basé sur Kafka avec de nouvelles options de sécurité et compression. La rédaction par requête supprime les données sensibles et les métriques TraceQL améliorent l'analyse de télémétrie.",
-                    "lien": "https://grafana.com/blog/tempo-3-1-release-all-the-latest-features/?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "L'IA en production : défaillances silencieuses, ingénierie et gouvernance des agents",
-                    "resume": "Les systèmes agentiques peuvent échouer silencieusement. Les contrôles de production nécessitent des évaluations continues, des identités d'agents distinctes avec des permissions et une approbation humaine des risques.",
-                    "lien": "https://www.infoq.com/news/2026/10/ai-systems-production/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Calcul GPU fiable pour les grands jobs d'entraînement et d'inférence",
-                    "resume": "Netflix a conçu un système robuste pour assurer la fiabilité des jobs GPU massifs. Il valide les nœuds, surveille le matériel et gère automatiquement les machines défectueuses, réduisant ainsi les échecs et augmentant la capacité utilisable.",
-                    "lien": "https://netflixtechblog.com/reliable-gpu-compute-for-large-training-inference-jobs-d62b03a96d7a?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Neon intègre désormais le temps réel",
-                    "resume": "La bêta publique Realtime de Neon transforme les requêtes SQL en abonnements dynamiques qui mettent à jour automatiquement les applications lorsque les données Postgres changent, sans polling ni service temps réel dédié.",
-                    "lien": "https://neon.com/blog/neon-now-has-realtime?utm_source=tldrdata",
-                    "categorie": "News"
                 }
             ]
         }
