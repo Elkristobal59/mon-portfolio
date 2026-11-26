@@ -1,6 +1,83 @@
 {
     "editions": [
         {
+            "date": "2026-11-26",
+            "articles": [
+                {
+                    "titre": "Clés primaires distribuées",
+                    "resume": "Des benchmarks reproduisent et comparent les stratégies de clés primaires pour PostgreSQL multi-régions (taille d'index, surcharge WAL, sécurité de failover). UUIDv7 est efficace et sans coordination. Les séquences régionales peuvent entrer en collision, les IDs basés sur l'horodatage sont vulnérables et les clés composites facilitent le filtrage de réplication mais utilisent plus de stockage.",
+                    "lien": "https://tapoueh.org/blog/2026/11/distributed-primary-keys/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Comment Grab a construit Scarlet : l'IA qui transforme un message Slack en pipeline de données de production",
+                    "resume": "Scarlet, l'agent IA de Grab, convertit des messages Slack et tickets Jira en modifications de pipelines de données, vérifie les résultats et ouvre des 'merge requests'. L'adoption par les ingénieurs est passée de 50% à 85% grâce à des instructions réutilisables et des vérifications automatisées.",
+                    "lien": "https://engineering.grab.com/how-grab-built-scarlet-blog?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Rétro-remplissage de dizaines de milliards de lignes avec réplication logique active (Partie 2)",
+                    "resume": "Une migration PostgreSQL a déplacé des milliards de lignes avec COPY parallèle et des checkpoints. Des problèmes d'archivage WAL ont saturé le disque cible. Des mises à jour manquées et des jointures coûteuses ont souligné l'importance de la réconciliation pour la justesse et la performance.",
+                    "lien": "https://stormatics.tech/blogs/postgresql-logical-replication-backfill-migration-part-2?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Quand les agents rencontrent le navigateur : Construire un agent natif au navigateur",
+                    "resume": "LinkedIn a créé un agent IA interne fonctionnant dans Chrome, transformant fils d'incidents en tickets et documents en présentations. Il utilise des données structurées pour réduire l'usage de tokens et des playbooks spécifiques pour la fiabilité, affichant ses actions pour vérification.",
+                    "lien": "https://www.linkedin.com/blog/engineering/ai/where-agents-meet-the-browser-building-a-browser-native-agent?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Lisible d'abord : comment T2 a construit l'IA avec ses ressources existantes",
+                    "resume": "T2 Tea a centralisé ses données dans un entrepôt unique et créé une couche sémantique de 243 métriques, permettant aux modèles d'IA d'accéder aux règles métier nécessaires. Coûtant environ 30 A$/siège/mois, cela permet des analyses rapides qui prenaient auparavant des semaines.",
+                    "lien": "https://www.linkedin.com/pulse/legible-first-how-t2-built-ai-what-already-owned-christelle-young-ktopc/?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "5 leçons en ingénierie de contexte IA : pourquoi plus de contexte n'est pas mieux",
+                    "resume": "L'agent d'aide de Salesforce doit déterminer les droits clients en moins de 200 ms. L'équipe a résolu les relations et règles métier à l'avance dans des graphes de données Data 360, unifiant les recherches, car plus de données n'était pas la solution et les vues d'entrepôt prenaient trop de temps.",
+                    "lien": "https://engineering.salesforce.com/5-lessons-in-ai-context-engineering-why-more-context-is-not-better/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Élection de leader non propre : le dilemme du chariot de Kafka",
+                    "resume": "Si aucune réplique synchronisée n'est disponible, Kafka peut sacrifier la durabilité pour la disponibilité en élisant une réplique non synchronisée, risquant des pertes de données. Kafka 4.0's ELR peut éviter cela. La priorité disponibilité/durabilité devrait être décidée par topic et non pendant une panne.",
+                    "lien": "https://aiven.io/blog/kafka-unclean-leader-election?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Polars 2.2 : jointures out-of-core et opérations SQL-natives sur Iceberg",
+                    "resume": "Polars 2.2 introduit les 'équi-jointures' basées sur disque, permettant de traiter des datasets plus grands que la RAM. SQL supporte désormais INSERT/UPDATE/DELETE/COPY et les opérations Iceberg natives. Une nouvelle API `scan_database` et plus de 100 améliorations de performance renforcent Polars.",
+                    "lien": "https://pola.rs/posts/polars-2-2/?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "Orderbook-lakehouse (Dépôt GitHub)",
+                    "resume": "Orderbook Lakehouse est une architecture de référence locale, basée sur Docker, pour le traitement incrémental de données de marché. Elle utilise Apache Iceberg, Polaris, Spark, Redpanda Connect et SeaweedFS pour créer des pipelines lakehouse fiables et redémarrables, sans infrastructure cloud gérée.",
+                    "lien": "https://github.com/vanalex/orderbook-lakehouse?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "Hardwood 1.1 : écritures Parquet parallèles, support S3 et encodage ALP",
+                    "resume": "Hardwood, la bibliothèque Parquet légère pour JVM, intègre l'écriture parallèle de fichiers et le téléchargement direct vers S3. La version candidate ajoute l'encodage ALP pour un stockage plus compact, des IDs de champs pour l'interopérabilité lakehouse et un planificateur de lecture 1,8x plus rapide.",
+                    "lien": "https://www.morling.dev/blog/s3-writes-parallel-encoding-alp-hardwood-1-1-0-cr1?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "dbt Evals : notre première incursion dans la gestion des agents de données",
+                    "resume": "dbt Evals est un framework qui pose les mêmes questions à des agents analytiques sur plusieurs exécutions et vérifie leurs réponses avec des tests SQL ou des juges LLM. Le but est de détecter les régressions de précision lors des changements de modèles de données ou de métriques.",
+                    "lien": "https://github.com/dbt-labs/dbt/discussions/17168?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "La compaction était activée. Elle n'a jamais fonctionné.",
+                    "resume": "Un benchmark a révélé que DuckDB était 25x plus lent sur une table Iceberg fragmentée (petits fichiers Parquet). Le partitionnement horaire et la compaction AWS Glue inactive étaient en cause. Bien que DuckDB 2.0 ait amélioré les performances, la leçon est que la structure de la table et une maintenance efficace sont cruciales, plus que le choix du moteur de requête.",
+                    "lien": "https://blog.dataengineerthings.org/compaction-was-on-it-never-ran-427efdc02794?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                }
+            ]
+        },
+        {
             "date": "2026-11-23",
             "articles": [
                 {
@@ -689,83 +766,6 @@
                     "titre": "Le RAG agentique récupère-t-il réellement de meilleures preuves ? Testé sur 298 questions",
                     "resume": "Une étude sur 298 questions et 2000 articles arXiv montre qu'une recherche supplémentaire par un agent RAG n'améliore la récupération des preuves que de 1,2 point, une amélioration marginale.",
                     "lien": "https://towardsdatascience.com/does-agentic-rag-actually-retrieve-better-evidence-i-tested-it-on-298-questions/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                }
-            ]
-        },
-        {
-            "date": "2026-10-22",
-            "articles": [
-                {
-                    "titre": "Gouvernance des données et agents IA dans Snowflake : Notes d'un ingénieur data",
-                    "resume": "La gouvernance des agents IA dans Snowflake repose sur des contrôles de données robustes : identification des informations sensibles, politiques d'accès et de masquage, et surveillance de l'utilisation. Des permissions spécifiques aux agents renforcent la protection.",
-                    "lien": "https://medium.com/snowflake/governing-data-and-ai-agents-in-snowflake-a-data-engineers-field-notes-0662c602b404?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Comment Shopify transforme les modèles ouverts en experts de tâches",
-                    "resume": "Shopify entraîne et héberge des modèles ouverts spécialisés pour des tâches ciblées, les améliorant grâce aux échecs de production et au feedback humain. Leur modèle GraphQL surpasse légèrement un modèle de pointe, tout en étant 7 fois plus rapide et 90% moins coûteux.",
-                    "lien": "https://shopify.engineering/open-model-task-experts?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Des pages disque à la mémoire colonnaire : Pourquoi Apache Arrow ?",
-                    "resume": "Apache Arrow est conçu pour l'analyse rapide en mémoire, contrairement à Parquet. Il stocke les données dans des tampons contigus typés pour optimiser le cache et les exécutions SIMD, réduisant les sérialisations entre moteurs comme Spark, pandas et DuckDB.",
-                    "lien": "https://medium.com/@rongalinaidu/from-disk-pages-to-columnar-memory-why-apache-arrow-77d9147244cb?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "L'application comme échafaudage",
-                    "resume": "Avec l'assemblage logiciel simplifié, l'actif durable devient un historique gouverné des entités et changements d'état. Il faut laisser l'IA générer requêtes et transformations, tandis que l'historique append-only et la validation déterministe assurent la signification et l'auditabilité.",
-                    "lien": "https://inferenceengineer.substack.com/p/the-application-is-scaffolding?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Mise à l'échelle des modèles d'analyse IA-native chez Meta",
-                    "resume": "Meta a systématisé l'analyse de produits en sept modèles paramétrés, exposant leurs résultats via des modèles lisibles par des agents et un générateur de requêtes. Cette bibliothèque alimente plus de 9000 pipelines de production, dont 3250 de matérialisation de métriques.",
-                    "lien": "https://medium.com/@AnalyticsAtMeta/scaling-ai-native-analytics-patterns-at-meta-b29162cb46bf?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Pourquoi la plupart des équipes d'analyse ne survivront pas les 5 prochaines années",
-                    "resume": "L'IA menace les équipes d'analyse qui ne font que répondre aux requêtes. Pour rester pertinentes, les professionnels de la donnée doivent comprendre le métier, remettre en question les hypothèses et transformer les analyses fiables en décisions claires.",
-                    "lien": "https://www.youtube.com/watch?v=Qz5M6G-Ywkc&utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "PyDebeziumAI (Dépôt GitHub)",
-                    "resume": "PyDebeziumAI convertit les changements de base de données en opérations déterministes (upsert/delete) pour des bases de données vectorielles, en intégrant le moteur CDC de Debezium dans un processus Python. Il simplifie les déploiements RAG légers, supprime Kafka et supporte Chroma, PGVector et Milvus.",
-                    "lien": "https://github.com/debezium/debezium-ai-python?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Annonce de DuckDB 2.0.0 LTS \"Cinnamon Teal\"",
-                    "resume": "DuckDB 2.0 LTS apporte des améliorations au support client-serveur, aux lectures de fichiers, à la gestion des données semi-structurées, un mode agent IA et des triggers SQL. Cette version est supportée jusqu'en octobre 2027, mais les fichiers 2.0 sont incompatibles avec les versions antérieures.",
-                    "lien": "https://duckdb.org/2026/10/21/announcing-duckdb-200?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Un ingénieur a entraîné un LLM de 3,8 milliards de paramètres pour 998 $",
-                    "resume": "Un ingénieur a entraîné un LLM de 3,848 milliards de paramètres pour seulement 998 $ en utilisant une pile légère et des choix d'efficacité stratégiques. L'opération a duré 43 heures sur huit B200 loués, atteignant 0,384 CORE sur DCLM, 50% au-dessus de GPT-2.",
-                    "lien": "https://blog.gopenai.com/one-engineer-trained-a-3-8b-parameter-llm-from-scratch-for-998-7ef5cd7809b7?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Dans les coulisses de Prometheus : Le supercluster gigawatt de Meta",
-                    "resume": "Prometheus de Meta est conçu pour les entraînements distribués massifs, avec près d'un million de GPU. Son architecture réseau, sa résilience et sa conception énergétique ont permis de dépasser 85% de bon débit d'entraînement et de réduire les interruptions de 99% depuis mi-2025.",
-                    "lien": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Réflexions sur les limites de cohérence dynamique",
-                    "resume": "Les limites de cohérence dynamique permettent aux commandes event-sourced de protéger uniquement les événements lus, évitant les faux conflits. Cependant, les implémentations basées sur des tags peuvent complexifier les changements de schéma et l'évolution des requêtes. Il est souvent préférable d'utiliser des transactions multi-flux.",
-                    "lien": "https://www.architecture-weekly.com/p/thoughts-on-dynamic-consistency-boundary?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "dbt Snapshots ne gère pas les données tardives. Nous en avons construit un qui le fait.",
-                    "resume": "Le package open source `dbt_iterative_snapshot` de Mercedes-Benz pour Databricks traite les lots chronologiquement et répare automatiquement les enregistrements historiques en cas d'arrivée de données tardives.",
-                    "lien": "https://blog.dataengineerthings.org/dbt-snapshots-cant-handle-late-data-so-we-built-one-that-can-ef107cc9e02e?utm_source=tldrdata",
                     "categorie": "Deep Dive"
                 }
             ]
