@@ -1,6 +1,83 @@
 {
     "editions": [
         {
+            "date": "2026-11-30",
+            "articles": [
+                {
+                    "titre": "Dépasser les fonctions Lambda, pas Lambda",
+                    "resume": "Honeycomb a migré sa charge de calcul de requêtes des fonctions Lambda vers les instances gérées Lambda pour réduire les coûts face à un trafic réseau stable. Cette optimisation a diminué le coût par heure de données interrogées d'environ 40% aux États-Unis et 56% en Europe.",
+                    "lien": "https://www.honeycomb.io/blog/outgrowing-lambda-functions-not-lambda?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Comparaison Code Mode vs. Tool Calling : point de bascule à 16 outils",
+                    "resume": "Un benchmark montre que le 'Code Mode' utilise environ 120x moins de tokens et est 18x plus rapide que le 'Tool Calling' direct pour des tâches spécifiques en traitant les résultats intermédiaires dans un sandbox. Le 'Tool Calling' est plus fiable pour des recherches simples et utilise moins de tokens avec moins de 16 outils.",
+                    "lien": "https://towardsdatascience.com/code-mode-vs-tool-calling-benchmarks-find-a-16-tool-crossover/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Le 'Database Pin' : migrations de bases de données sans interruption avec forte consistance",
+                    "resume": "LinkedIn a migré ses systèmes financiers d'Oracle vers MySQL sans interruption ni perte de données. Ils ont utilisé des 'Database Pins' éphémères pour maintenir les lectures et écritures d'un client sur la même base de données le temps que la réplication se synchronise.",
+                    "lien": "https://www.linkedin.com/blog/engineering/infrastructure/the-database-pin-zero-downtime-database-migrations-with-strong-read-after-write-consistency?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Assistant de documentation sur Aiven : architecture et contrats de données",
+                    "resume": "Aiven présente une architecture pour un assistant de documentation basé sur RAG utilisant Kafka, pgvector et OpenSearch. Les défis incluent l'établissement de l'autorité de la source par la recherche hybride seule, et la fiabilité du cache sémantique.",
+                    "lien": "https://aiven.io/blog/documentation-assistant-architecture-data-contracts?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Base de données convergée vs. Lakehouse pour les agents IA",
+                    "resume": "L'article explore le compromis architectural entre bases de données convergées (pour la consistance transactionnelle stricte) et plateformes lakehouse (pour une latence de réplication acceptable) pour les agents IA. Il suggère de diviser les charges de travail selon les besoins de consistance.",
+                    "lien": "https://www.kai-waehner.de/blog/2026/11/27/converged-database-versus-lakehouse-platform-ai-agents?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "PGAIBench et AAA : l'IA peut-elle modifier Postgres en production en toute sécurité ?",
+                    "resume": "Un benchmark de PostgresAI a révélé que 13 des 408 changements générés par IA sur des clusters Postgres de test en charge étaient nocifs. La simulation sur un clone et l'ajout d'un réviseur IA indépendant auraient bloqué la plupart de ces changements dangereux.",
+                    "lien": "https://postgres.ai/blog/20261123-pgaibench?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Comment sont créés les graphiques (sur la religion)",
+                    "resume": "Ryan Burge publie des graphiques sur la religion deux fois par semaine en utilisant R. Il emploie l'IA pour accélérer le codage, la relecture, les titres et l'art de couverture, tout en conservant sa voix personnelle pour la rédaction.",
+                    "lien": "https://www.graphsaboutreligion.com/p/how-the-graphs-get-made?utm_source=tldrdata",
+                    "categorie": "Tutoriel"
+                },
+                {
+                    "titre": "Peat : un fork de Neon pour Postgres serverless 18 et 19",
+                    "resume": "Peat est un fork open-source du Postgres serverless de Neon, maintenu pour les versions 18 et 19 de Postgres après l'arrêt des nouvelles versions par Neon. Il inclut un opérateur Kubernetes pour l'installation et l'exécution de la plateforme.",
+                    "lien": "https://github.com/Zabaca/peat?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "Mason : une réplique de lecture Postgres 'drop-in' pour l'analytique",
+                    "resume": "Mason est une réplique de lecture Postgres 'drop-in' conçue pour l'analytique. Il a réduit un GROUP BY sur 10 millions de lignes de 15,7 secondes sur la base principale à 0,193 seconde. C'est un processus Node.js unique sous licence Apache-2.0.",
+                    "lien": "https://masondata.ai/?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "Récapitulatif Microsoft Ignite 2026 : Copilot comme OS de travail et gouvernance des agents",
+                    "resume": "Microsoft Ignite 2026 a mis en lumière la convergence des plateformes de données d'entreprise et de l'IA agentique. Annonces clés : Azure HorizonDB (PostgreSQL compatible avec indexation vectorielle), fédération \"zero-copy\" entre Salesforce Data 360 et Fabric OneLake, et graphes de connaissances dans Foundry IQ.",
+                    "lien": "https://www.infoq.com/news/2026/11/microsoft-ignite-2026-recap?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Onze petites mesures sur PostgreSQL 18 : joins, casts, TOAST et types",
+                    "resume": "Des microbenchmarks sur PostgreSQL 18 montrent que de petits choix SQL sont cruciaux. EXISTS et IN sont bien optimisés, mais les JOINs peuvent toujours exploser les lignes intermédiaires. Les casts ou wrappers sur les colonnes indexées peuvent dégrader les performances en forçant des scans séquentiels.",
+                    "lien": "https://explainmeasured.com/posts/joins-casts-toast-pg18?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Tous vos GUCs en ligne : segment_size (PostgreSQL)",
+                    "resume": "L'inférence de la taille des relations PostgreSQL via les fichiers de segment d'1 Go peut masquer une corruption de données si un segment intermédiaire disparaît. Il est recommandé de conserver la taille de segment par défaut et de toujours vérifier les sauvegardes au niveau fichier avec pg_verifybackup.",
+                    "lien": "https://thebuild.com/blog/all-your-gucs-in-a-row-segment_size?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                }
+            ]
+        },
+        {
             "date": "2026-11-26",
             "articles": [
                 {
@@ -689,83 +766,6 @@
                     "titre": "Rendre le diagnostic de panne fiable avec Pensive AI",
                     "resume": "Netflix a amélioré le diagnostic de panne en utilisant des LLM pour identifier des segments de logs précis et effectuer des analyses de cause racine, réduisant les hallucinations et accélérant le débugging.",
                     "lien": "https://netflixtechblog.com/making-failure-diagnosis-reliable-with-pensive-ai-6b0811a1c015?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                }
-            ]
-        },
-        {
-            "date": "2026-10-26",
-            "articles": [
-                {
-                    "titre": "Titus mono-locataire : Isolation de VM sur une plateforme de conteneurs multi-locataires",
-                    "resume": "Netflix ajoute un mode mono-locataire à Titus pour offrir aux charges de travail sensibles des VM dédiées sur sa plateforme de conteneurs, évitant les interférences matérielles et améliorant la stabilité.",
-                    "lien": "https://netflixtechblog.com/single-tenant-titus-vm-level-isolation-on-a-multi-tenant-container-platform-6d8b1909d163?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Un format de fichier prétend être 100 fois plus rapide que Parquet",
-                    "resume": "Le format Lance est conçu pour l'accès aléatoire rapide aux données d'IA, surpassant Parquet pour les embeddings et données multimodales en optimisant l'accès aux pages et réduisant la surcharge de métadonnées.",
-                    "lien": "https://vutr.substack.com/p/free-a-file-format-claims-to-be-100x?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Reconstruction de l'infrastructure de suivi de LinkedIn",
-                    "resume": "LinkedIn a modernisé son pipeline de suivi d'événements, passant de Java 8/Play Framework à gRPC et un runtime Java moderne, réduisant l'utilisation du réseau entrant de 89%.",
-                    "lien": "https://www.linkedin.com/blog/engineering/infrastructure/rebuilding-linkedins-tracking-infrastructure-scaling-migrating-and-hardening-a-high-volume-event-pipeline?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Mise à l'échelle rapide du stockage pour plus d'un milliard d'utilisateurs de ChatGPT",
-                    "resume": "La plateforme de stockage Habitat d'OpenAI (basée sur Azure Cosmos DB) a évolué pour servir plus d'un milliard d'utilisateurs, résolvant les problèmes de voisins bruyants via la gestion des clés chaudes et la priorisation des requêtes.",
-                    "lien": "https://openai.com/index/scaling-storage-one-billion-users-part-two/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Les agents de données peuvent-ils effectuer de réelles analyses ?",
-                    "resume": "Les agents de données peinent encore sur les tâches analytiques complexes nécessitant des jointures et un contexte métier. Une couche sémantique améliore leur précision, mais le prompt engineering seul ne suffit pas.",
-                    "lien": "https://roundup.getdbt.com/p/can-data-agents-do-real-analysis?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Nous avons construit trois systèmes de mémoire : le plus expressif n'était pas le plus utile",
-                    "resume": "Tiger Data a expérimenté trois systèmes de mémoire pour son agent Slack. Une structure arborescente basée sur l'extension ltree de Postgres s'est avérée la plus efficace pour la synthèse de fils de discussion, surpassant les listes et les graphes de connaissances.",
-                    "lien": "https://www.tigerdata.com/blog/we-built-three-memory-systems-most-expressive-wasnt-most-useful?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "bbtree : la carte ordonnée la plus rapide",
-                    "resume": "bbtree est une implémentation de carte ordonnée en Rust, annonçant des performances jusqu'à 5 fois plus rapides que BTreeMap de Rust et 30% d'utilisation mémoire en moins, grâce à la recherche en bases de données et au développement assisté par LLM.",
-                    "lien": "https://bbtree.xiangpeng.systems/post/?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Sutura (dépôt GitHub)",
-                    "resume": "Sutura est un runtime Rust Apache-2.0 permettant aux agents IA d'accéder à des métriques et définitions sémantiques certifiées via HTTP/MCP, fédérant les requêtes et garantissant la gouvernance des données.",
-                    "lien": "https://github.com/telekom/sutura?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Extension DuckDB hf — lire et écrire les ressources Hugging Face",
-                    "resume": "L'extension DuckDB hf permet de lire, interroger et écrire des fichiers sur Hugging Face directement via SQL et des URL hf://, avec support des datasets, modèles et buckets, et des fonctions de cache/déduplication.",
-                    "lien": "https://github.com/lhoestq/duckdb-hf-extension?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Chasse au décalage de réplication : une méthode queue-par-queue pour diagnostiquer Oracle GoldenGate",
-                    "resume": "Le décalage de réplication GoldenGate doit être analysé comme un problème de file d'attente globale. La méthode propose de mesurer chaque étape avec des horodatages pour identifier l'origine du backlog, crucial pour la fraîcheur et la correction des données.",
-                    "lien": "https://hackernoon.com/hunting-replication-lag-a-queue-by-queue-method-for-diagnosing-oracle-goldengate?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Dépendance fantôme : une faille inter-locataire dans GCP Dataflow",
-                    "resume": "Une vulnérabilité a été découverte dans GCP Dataflow, où des noms de buckets de staging prévisibles permettaient le détournement d'artefacts et l'exécution de code à distance. Google a corrigé la faille, soulignant l'importance de la vérification de l'intégrité des artefacts.",
-                    "lien": "https://www.varonis.com/blog/shadow-dependency-in-gcp-dataflow-cross-tenant?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Le RAG agentique récupère-t-il réellement de meilleures preuves ? Testé sur 298 questions",
-                    "resume": "Une étude sur 298 questions et 2000 articles arXiv montre qu'une recherche supplémentaire par un agent RAG n'améliore la récupération des preuves que de 1,2 point, une amélioration marginale.",
-                    "lien": "https://towardsdatascience.com/does-agentic-rag-actually-retrieve-better-evidence-i-tested-it-on-298-questions/?utm_source=tldrdata",
                     "categorie": "Deep Dive"
                 }
             ]
