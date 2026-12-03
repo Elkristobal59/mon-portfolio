@@ -1,6 +1,83 @@
 {
     "editions": [
         {
+            "date": "2026-12-03",
+            "articles": [
+                {
+                    "titre": "Dans Apache Doris : Le fonctionnement interne du découplage calcul-stockage",
+                    "resume": "Le découplage calcul-stockage d'Apache Doris permet d'isoler les données tout en faisant évoluer le calcul, mais transfère la complexité opérationnelle sur la coordination, le cache et la compaction.",
+                    "lien": "https://ipolyzos.substack.com/p/inside-apache-doris-the-internals?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "DuckDB Scales : DuckDB pour les charges de travail massives",
+                    "resume": "DuckDB Scales exécute DuckDB sur de nombreux nœuds partageant des fichiers via un stockage objet, traitant 100 To de données TPC-H en un temps record. Une version préliminaire est disponible sur AWS Athena.",
+                    "lien": "https://ducklabs.com/news/2026/12/01/duckdb-scales?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Mise à l'échelle des requêtes de métriques pour l'IA avec Distributed DataFusion",
+                    "resume": "Datadog a conçu un moteur de requête distribué basé sur DataFusion pour les charges de travail IA à haute cardinalité, obtenant des gains de performance majeurs en réduisant les mouvements de données inutiles.",
+                    "lien": "https://www.datadoghq.com/blog/engineering/distributed-datafusion-metrics-queries?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Équipes analytiques centralisées vs décentralisées",
+                    "resume": "Chez DoorDash, les analystes dépendent d'une équipe centrale qui fixe les standards tout en travaillant directement avec les équipes métiers, garantissant ainsi cohérence et réactivité.",
+                    "lien": "https://blog.jesslachs.com/p/centralized-vs-decentralized-analytics?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Analytics Agent Bench : Enseignements de plus de 150 exécutions",
+                    "resume": "L'évaluation montre que l'ingénierie de contexte (historique des décisions, SQL de confiance) améliore considérablement la précision des agents analytiques, bien plus que les simples mises à niveau de modèles.",
+                    "lien": "https://contextandchaos.substack.com/p/analytics-agent-bench-lessons-from?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "2027 est l'année des professionnels de la donnée",
+                    "resume": "L'IA valorise les données propriétaires et l'expertise métier. Les équipes data joueront un rôle clé pour transformer l'historique des décisions en ensembles de données fiables pour les agents IA.",
+                    "lien": "https://substack.com/home/post/p-227304378?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Amazon Athena sur DuckDB : des requêtes plus rapides et moins chères",
+                    "resume": "Amazon Athena intègre DuckDB en version préliminaire, offrant des performances accrues et des coûts réduits sur les requêtes volumineuses, avec des déploiements futurs prévus sur EMR et Redshift.",
+                    "lien": "https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Omni acquiert la plateforme d'agents de Cotera",
+                    "resume": "Omni rachète la plateforme de Cotera pour lancer des agents IA en version bêta capables d'agir sur les données analytiques, comme la mise à jour de dossiers Salesforce.",
+                    "lien": "https://omni.co/blog/omni-acquires-coteras-agent-platform?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Sortie d'Apache DataFusion Ballista 56.0.0",
+                    "resume": "La version 56.0.0 de DataFusion Ballista améliore nettement les performances SQL distribuées grâce à une exécution adaptative optimisée et au filtrage à l'exécution.",
+                    "lien": "https://datafusion.apache.org/blog/2026/11/29/datafusion-ballista-56.0.0?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Présentation d'Autocast",
+                    "resume": "Metaculus lance Autocast, un agent de prévision par IA capable de transformer des questions en langage naturel en prévisions mesurées et documentées.",
+                    "lien": "https://metaculus.substack.com/p/autocast-ai-forecaster?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "gemini-embedding-2 : performances optimales à 768 dimensions et stockage réduit en float16",
+                    "resume": "L'analyse montre que gemini-embedding-2 conserve d'excellentes performances à 768 dimensions au lieu de 3072, et que le format float16 réduit de moitié le stockage sans perte de qualité.",
+                    "lien": "https://dejan.ai/blog/gemini-embedding-2-matryoshka-halfvec-benchmark?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Apprendre aux agents financiers IA à dire « Je ne sais pas »",
+                    "resume": "En combinant calibration de probabilités et seuils de confiance, il est possible d'automatiser l'extraction de données financières tout en redirigeant les cas incertains vers des humains.",
+                    "lien": "https://www.cesarsotovalero.net/blog/teaching-financial-ai-to-say-i-dont-know.html?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                }
+            ]
+        },
+        {
             "date": "2026-11-30",
             "articles": [
                 {
@@ -689,83 +766,6 @@
                     "titre": "Oracle GoldenGate Actif-Actif : Définir la Propriété des Données Avant la Résolution de Conflits",
                     "resume": "L'implémentation d'Oracle GoldenGate actif-actif exige une définition préalable de la propriété des données et des politiques de conflit. Les stratégies convergentes peuvent entraîner des pertes silencieuses ; si la réconciliation est intolérable, la réplication multi-maître ne suffira pas.",
                     "lien": "https://hackernoon.com/active-active-oracle-goldengate-across-regions-decide-who-owns-the-data-before-you-resolve-conflict?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                }
-            ]
-        },
-        {
-            "date": "2026-10-29",
-            "articles": [
-                {
-                    "titre": "Benchmark 2026 des entrepôts de données cloud",
-                    "resume": "Un benchmark de 100 Go montre MotherDuck leader en vitesse/coût mono-utilisateur, Fabric gérant 100 utilisateurs concurrents en moins de 5 secondes, et Databricks ayant la plus faible augmentation de latence de 1 Go à 1 To.",
-                    "lien": "https://warehouse-benchmark.estuary.dev/?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Le papier qui a divisé la base de données en quatre : Azure SQL Database Hyperscale (Socrates)",
-                    "resume": "Une nouvelle approche architecturale (Socrates) pour Azure SQL Hyperscale a permis de séparer les journaux du stockage, augmentant la taille maximale à 100 To et réduisant le temps de restauration.",
-                    "lien": "https://devblogs.microsoft.com/azure-sql/the-paper-that-split-the-database-in-four-inside-azure-sql-database-hyperscale-aka-socrates/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Comment JD.com a construit un 'Lakestream' avec Apache Fluss et Hudi",
-                    "resume": "JD.com a unifié ses pipelines de données en streaming et par lots via une migration étagée utilisant Apache Fluss et Hudi, en se concentrant sur la gestion de la cohérence des commits.",
-                    "lien": "https://fluss.apache.org/blog/how-jd-built-a-lakestream-with-fluss-and-hudi?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Bonnes pratiques pour les recherches de lignes uniques (requêtes ponctuelles)",
-                    "resume": "DataFusion excelle dans les requêtes ponctuelles grâce à des optimisations comme les fichiers Parquet triés et le cache de métadonnées, montrant que les moteurs analytiques peuvent gérer des lectures à faible latence.",
-                    "lien": "https://datafusion.apache.org/blog/2026/10/24/point-queries?utm_source=tldrdata",
-                    "categorie": "Tutoriel"
-                },
-                {
-                    "titre": "Améliorer la précision d'un agent analytique de 50% à 96%",
-                    "resume": "Benchouse a amélioré la précision de son agent d'analyse, nao, de 49,6% à 96,5% en passant à Opus et en affinant le contexte avec des métriques claires et des terminologies précises.",
-                    "lien": "https://benchouse.ai/blog/getting-an-analytics-agent-from-50-to-96?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "La crise du benchmarking",
-                    "resume": "La génération de code par IA permet aux moteurs de base de données de \"tromper\" les benchmarks comme ClickBench, rendant ces derniers inefficaces et soulevant des questions sur la fiabilité des performances.",
-                    "lien": "http://databasearchitects.blogspot.com/2026/10/the-benchmarking-crisis.html?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "SLayer (Dépôt GitHub)",
-                    "resume": "SLayer est une couche sémantique open-source intégrable pour l'accès sécurisé aux données d'entrepôt, offrant traduction SQL, transformations, sécurité au niveau des lignes et prise en charge de dbt/Cube/Ossie.",
-                    "lien": "https://github.com/MotleyAI/slayer?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "PrivacyLib : Contrôles de confidentialité à la limite d'accès aux données",
-                    "resume": "Meta a développé PrivacyLib pour appliquer les règles de confidentialité au point d'accès aux données, uniformisant les contrôles pour diverses plateformes et agents IA afin de garantir une conformité évolutive.",
-                    "lien": "https://engineering.fb.com/2026/10/27/security/privacylib?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Egres : Une base de données compatible Postgres pour charges de travail multi-locataires intensives",
-                    "resume": "Egres est une nouvelle base de données open-source compatible Postgres, conçue pour les charges multi-locataires intensives, utilisant moins de ressources disque et gérant des milliers de locataires dans un seul processus.",
-                    "lien": "https://manishrjain.com/egres/?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Les nouveautés de DuckDB 2.0.0",
-                    "resume": "DuckDB 2.0.0 introduit des nouveautés telles qu'un appender Python, des manuels de fonctions CLI, des vues sécurisées, des chemins de partition personnalisés et des exports GeoJSON.",
-                    "lien": "https://duckdb.org/2026/10/26/gems-of-duckdb-200.html?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "DuckDB Universe (Outil)",
-                    "resume": "DuckDB Universe est une carte interactive répertoriant 516 projets open-source et 59 entreprises/produits utilisant DuckDB, incluant extensions, tableaux de bord et intégrations.",
-                    "lien": "https://duckdb-universe.vercel.app/?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Rendre le diagnostic de panne fiable avec Pensive AI",
-                    "resume": "Netflix a amélioré le diagnostic de panne en utilisant des LLM pour identifier des segments de logs précis et effectuer des analyses de cause racine, réduisant les hallucinations et accélérant le débugging.",
-                    "lien": "https://netflixtechblog.com/making-failure-diagnosis-reliable-with-pensive-ai-6b0811a1c015?utm_source=tldrdata",
                     "categorie": "Deep Dive"
                 }
             ]
