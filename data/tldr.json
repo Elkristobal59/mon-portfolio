@@ -1,6 +1,83 @@
 {
     "editions": [
         {
+            "date": "2026-12-10",
+            "articles": [
+                {
+                    "titre": "Évaluer un agent d'analytique comme un examen",
+                    "resume": "Grab évalue son agent d'analyse avec un examen conçu par des analystes. Le taux de réussite est passé de 15,1% à 91,4% en quatre mois.",
+                    "lien": "https://engineering.grab.com/part-1-grading-an-analytics-agent?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Comment Uber teste l'impact des compétences des agents sur les résultats",
+                    "resume": "Uber teste chaque compétence d'agent en comparant les réponses avec et en aveugle. Pour les requêtes de bases de données, l'utilisation de la compétence a amélioré les résultats de 87%.",
+                    "lien": "https://www.infoq.com/news/2026/12/uber-agent-skills/?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Mesurer l'impact des publicités sur Netflix",
+                    "resume": "Netflix mesure l'efficacité de ses publicités en utilisant des annonces fantômes dans ses enchères en direct pour comparer les utilisateurs exposés à un groupe témoin.",
+                    "lien": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Inférence IA ZDR vérifiée formellement",
+                    "resume": "Confine associe du matériel sécurisé et des preuves mathématiques pour garantir aux clients une non-conservation stricte des données (ZDR) lors de l'inférence.",
+                    "lien": "https://ddkang.substack.com/p/formally-verified-zdr-ai-inference?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "La dure leçon de la mémoire pour les agents",
+                    "resume": "Une étude montre que l'utilisation de SQL et de la recherche textuelle sur les journaux d'événements bruts égale ou surpasse les systèmes de mémoire spécialisés pour les agents.",
+                    "lien": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "L'importance de l'infrastructure pour les agents IA",
+                    "resume": "Les agents IA d'entreprise fiables nécessitent quatre bases : des données modélisées, du contexte métier, des évaluations spécifiques et un runtime de production orchestré via Airflow.",
+                    "lien": "https://www.astronomer.io/blog/enterprise-orchestration/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Modélisation du raisonnement en RDF : 7 questions sur l'acquisition de connaissances",
+                    "resume": "Les graphes de connaissances RDF deviennent plus utiles lorsqu'ils modélisent non seulement les faits, mais aussi la manière dont ils ont été acquis et audités.",
+                    "lien": "https://moderndata101.substack.com/p/modelling-reasoning-in-rdf-7-questions?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Prendre du recul : la vitesse est bon marché, le jugement ne l'est pas",
+                    "resume": "Le développement assisté par l'IA déplace le goulot d'étranglement de l'ingénierie vers le jugement, tout en masquant les coûts à long terme de la sécurité et de la gouvernance.",
+                    "lien": "https://dataengineerthings.substack.com/p/data-engineer-things-newsletter-community-d38?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Postgres 19 REPACK (CONCURRENTLY) : benchmarks",
+                    "resume": "La fonction native REPACK de Postgres 19 compacte les tables à chaud et s'exécute jusqu'à 17 fois plus vite que pg_repack sur les benchmarks d'écriture lourde.",
+                    "lien": "https://postgres.ai/blog/20261207-pg19-repack-concurrently?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Comment une petite équipe DBA a mis à l'échelle son expertise sur des centaines de clusters",
+                    "resume": "Wix a créé un assistant IA en lecture seule pour aider une petite équipe de DBA à gérer des centaines de clusters de bases de données en production.",
+                    "lien": "https://www.wix.engineering/post/how-a-small-dba-team-scaled-its-expertise-across-hundreds-of-production-database-clusters?utm_source=tldrdata",
+                    "categorie": "Case Study"
+                },
+                {
+                    "titre": "Maestro : comment Faire personnalise ses bannières in-app en temps réel",
+                    "resume": "Faire a remplacé le classement statique de ses bannières par un bandit contextuel en temps réel pour choisir les promotions selon le contexte de l'utilisateur.",
+                    "lien": "https://craft.faire.com/maestro-how-faire-personalizes-in-app-banners-with-a-real-time-contextual-bandit-67703933ad08?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "La mémoire de votre agent trouve-t-elle la réponse ? Introduction à recall-eval",
+                    "resume": "Hugging Face lance recall-eval, un outil de test comprenant 676 questions pour vérifier si les outils de mémoire trouvent les réponses dans les sessions passées d'agents de code.",
+                    "lien": "https://huggingface.co/blog/recall-eval?utm_source=tldrdata",
+                    "categorie": "Tool"
+                }
+            ]
+        },
+        {
             "date": "2026-12-07",
             "articles": [
                 {
@@ -690,83 +767,6 @@
                     "resume": "Le Daily Methane Digest du JPL de la NASA utilise un réseau U-Net, entraîné uniquement sur le méthane, pour détecter les fuites de gaz depuis l'espace en 24h au lieu de mois. Il peut cartographier d'autres gaz sans réentraînement et a identifié 157 panaches de méthane manqués par l'examen humain.",
                     "lien": "https://towardsdatascience.com/how-we-built-nasas-zero-shot-detector-for-gas-leaks-from-space/?utm_source=tldrdata",
                     "categorie": "Deep Dive"
-                }
-            ]
-        },
-        {
-            "date": "2026-11-05",
-            "articles": [
-                {
-                    "titre": "Qualité de pointe à 1% du coût : benchmark de production pour classifieurs LLM",
-                    "resume": "Airbnb a optimisé un LLM pour classer du contenu, atteignant une performance de pointe (F1: 0.902) avec une latence de 35ms et un coût 100 fois inférieur aux API du marché grâce à l'auto-hébergement.",
-                    "lien": "https://airbnb.tech/ai-ml/frontier-quality-at-1-of-the-cost-a-production-benchmark-of-llm-classifiers/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Pourquoi nous abandonnons DuckDB pour notre produit d'entrepôt de données",
-                    "resume": "Après 5 mois, PostHog délaisse DuckDB pour son produit d'entrepôt, citant des problèmes de dimensionnement et de lenteur d'écriture pour de grands volumes. Ils se tournent vers Trino et leur format HogLake.",
-                    "lien": "https://posthog.com/blog/moving-off-duckdb?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Mise à niveau de Redshift de RA3 vers RG : requêtes plus rapides et 32% de coûts en moins",
-                    "resume": "Halodoc a migré son entrepôt Redshift vers des instances RG (Graviton). Les opérations COPY sont 6x plus rapides, les requêtes lourdes 2.1x-5.2x plus rapides et les temps d'attente réduits de 70%, pour une baisse de coût de 32%.",
-                    "lien": "https://blogs.halodoc.io/upgrading-redshift-from-ra3-to-rg-and-achieving-faster-queries-at-32-lower-cost/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "F3 Lightning : comment Meta accélère la mise en production des fonctionnalités ML publicitaires à grande échelle",
-                    "resume": "Meta a refondé son infrastructure ML publicitaire avec F3 Lightning pour déployer des fonctionnalités indépendamment tout en partageant les calculs. Cela accélère la mise en production par 3.6x sans augmenter les coûts d'infrastructure.",
-                    "lien": "https://engineering.fb.com/2026/11/03/ml-applications/f3-lightning-how-meta-accelerates-ads-ml-features-to-production/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Le Grand Interrègne des Données : Symptômes d'une industrie entre deux ères",
-                    "resume": "L'industrie des données est en transition, confrontée à la consolidation et à l'automatisation par l'IA. Les problèmes de qualité des données, de définitions incohérentes et de responsabilité persistent, soulignant la valeur des équipes dans la sémantique et la gouvernance.",
-                    "lien": "https://joereis.substack.com/p/the-great-data-interregnum-morbid?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Moins de code humain : la charge de travail passe à la vérification par agent avec des suites de tests itératives",
-                    "resume": "Alors que les agents IA génèrent plus de code, la vérification des sorties devient clé. Les équipes ont besoin de validation type compilateur et de suites de tests pour auditer l'analytique générée par l'IA et prévenir la dérive sémantique.",
-                    "lien": "https://www.ssp.sh/blog/humans-write-less-code/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "L'analyse exploratoire des données ne peut pas être entièrement automatisée",
-                    "resume": "L'analyse exploratoire des données (EDA) exige toujours une intervention humaine. La pertinence d'une anomalie dépend du contexte et de l'objectif, ce qu'aucun modèle ne peut saisir. Les LLM n'accélèrent que rarement ce processus.",
-                    "lien": "https://www.counting-stuff.com/exploratory-data-analysis-cant-be-automated-away/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Helix Foundry : transformer les données d'entreprise en un graphe de connaissances généré par l'IA",
-                    "resume": "Helix Foundry est un projet open source qui connecte diverses sources de données. Un agent IA y propose une ontologie et charge entités/relations dans HelixDB pour créer un graphe de connaissances. Supporte le déploiement local.",
-                    "lien": "https://github.com/HelixDB/helix-foundry?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Apache Hudi-rs 0.6.0 : Écritures natives depuis Rust et Python",
-                    "resume": "Apache Hudi-rs 0.6.0 permet des écritures natives (création, ajout, mise à jour, upsert, suppression) depuis Rust et Python sans Spark ni JVM. Les performances de lecture Python sont améliorées jusqu'à 6x.",
-                    "lien": "https://hudi.apache.org/blog/2026/11/03/apache-hudi-rs-0-6-0-release-announcement?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "SurrealDB 4",
-                    "resume": "SurrealDB 4 refond son moteur de requêtes (240+ correctifs), offrant des opérations CRUD 42% plus rapides et des requêtes indexées 22x plus rapides. Ajoute la compatibilité PostgreSQL, MySQL et MongoDB.",
-                    "lien": "https://surrealdb.com/4?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Mettre à l'échelle l'évaluation des modèles chez Pinterest avec Ray (Partie 4)",
-                    "resume": "Pinterest a optimisé l'évaluation de ses modèles en calculant des métriques partielles par lots dans le job d'inférence Ray, réduisant le temps d'évaluation de bout en bout jusqu'à 32% pour l'importance des fonctionnalités.",
-                    "lien": "https://medium.com/pinterest-engineering/scaling-model-evaluation-at-pinterest-with-ray-part-4-4a96cd12cc11?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "RocketRide : un moteur de pipeline C++ pour les workflows d'IA",
-                    "resume": "RocketRide est un moteur de pipeline IA open source en C++ avec plus de 50 nœuds de traitement extensibles en Python. Il supporte divers fournisseurs LLM, bases de données vectorielles et frameworks d'agents, avec des outils VS Code intégrés.",
-                    "lien": "https://github.com/rocketride-org/rocketride-server?utm_source=tldrdata",
-                    "categorie": "Tool"
                 }
             ]
         }
