@@ -1,6 +1,83 @@
 {
     "editions": [
         {
+            "date": "2026-12-14",
+            "articles": [
+                {
+                    "titre": "Création d'un agent interne de science des données chez Pinterest",
+                    "resume": "Pinterest a développé un agent de science des données qui collecte le contexte métier avant d'interroger les données, rendant chaque étape SQL et Python visible pour révision. Il atteint une précision de 88% du premier coup.",
+                    "lien": "https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Test de DuckDB Scales face à Athena v3 sur 316 Go de TPC-DS Parquet",
+                    "resume": "Lors d'un test AWS Athena, DuckDB Scales a exécuté une agrégation sur 316 Go de données Parquet en 14,6 secondes en moyenne, contre 19,2 secondes pour Athena v3.",
+                    "lien": "https://towardsdatascience.com/duckdb-scales-vs-athena-v3-on-316-gb-of-tpc-ds-parquet-tested/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Inférence dans le service de modèles de Netflix : du ML classique aux LLMs",
+                    "resume": "Netflix est passé d'une inférence intégrée à la JVM à un service unifié construit sur Triton et l'Open Inference Protocol, améliorant la gestion des charges de travail de recommandation.",
+                    "lien": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Agents précis et fiables via les concepts OKF et les modèles Apache Ossie",
+                    "resume": "L'Open Knowledge Format (OKF) de Google complète Apache Ossie en capturant le contexte métier, les dimensions approuvées et les contraintes d'utilisation pour aider les agents IA.",
+                    "lien": "https://cloud.google.com/blog/products/data-analytics/using-okf-with-apache-ossie-to-model-business-metrics/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Quand la reprise après sinistre rencontre le streaming d'événements : leçons de Michelin",
+                    "resume": "Le premier exercice de reprise après sinistre Kafka de Michelin a mis en évidence un problème de cohérence : restaurer les logs ne ramène pas forcément les systèmes au même point logique dans le temps.",
+                    "lien": "https://blogit.michelin.io/simulating-an-kafka-cloud-drp?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Que devient l'analyse de données après l'AGI ?",
+                    "resume": "Les agents IA pourraient passer de l'exécution d'analyses au test d'hypothèses et à la prise de décision, tandis que les humains fixeraient les objectifs et résoudraient les arbitrages.",
+                    "lien": "https://fsdatalab.github.io/blog/analytics-after-agi/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Un tampon de transaction plus petit et plus sûr pour le connecteur Oracle !",
+                    "resume": "Debezium 3.8 refond le tampon de transaction Oracle LogMiner pour utiliser beaucoup moins de mémoire heap tout en préservant le débit et en corrigeant des problèmes de cohérence.",
+                    "lien": "https://debezium.io/blog/2026/12/09/oracle-transaction-buffer?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Ontology Anything (Dépôt GitHub)",
+                    "resume": "Ontology Anything est un outil open-source en Rust qui transforme des documents, images, audio et vidéo en graphe de connaissances, en liant chaque fait extrait à sa source.",
+                    "lien": "https://github.com/gogoymh/ontology-anything?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "Présentation de FOCUS 1.5 : Facturation de modèles IA et catalogue de prix",
+                    "resume": "FOCUS 1.5 introduit la facturation granulaire des modèles IA, l'attribution aux demandeurs, une meilleure allocation des coûts d'infrastructure partagée et un aperçu d'un catalogue de prix normalisé.",
+                    "lien": "https://www.finops.org/insights/introducing-focus-1-5?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Comment activer l'authentification Entra uniquement sur Azure SQL sans bloquer personne",
+                    "resume": "Basculer Azure SQL Database vers l'authentification Entra uniquement nécessite une planification minutieuse car les identifiants SQL disparaissent pour tout le serveur logique d'un coup.",
+                    "lien": "https://www.red-gate.com/simple-talk/databases/azure-sql-entra-only-authentication-defender?utm_source=tldrdata",
+                    "categorie": "Tutoriel"
+                },
+                {
+                    "titre": "Présentation de SpreadsheetBench 2 Verified",
+                    "resume": "SpreadsheetBench 2 Verified teste les agents IA sur 247 tâches de feuilles de calcul financières avec des instructions plus claires. Fable 5.2 a pris la tête avec un taux de réussite de 70%.",
+                    "lien": "https://spreadsheetbench.github.io/blog/spreadsheetbench-2-verified/?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Lectures 43% moins chères dans WarpStream grâce à une optimisation du format",
+                    "resume": "WarpStream a réduit le coût des lectures Kafka en stockant les lots d'enregistrements dans un format directement exploitable, éliminant la majeure partie du travail de décodage.",
+                    "lien": "https://www.warpstream.com/blog/have-your-cake-and-fetch-it-too?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                }
+            ]
+        },
+        {
             "date": "2026-12-10",
             "articles": [
                 {
@@ -690,83 +767,6 @@
                     "resume": "L'historique des requêtes Snowflake ne distingue pas les requêtes Snowsight de celles envoyées par des agents via un serveur MCP. L'article propose une solution consistant à attribuer une intégration de sécurité OAuth distincte à chaque serveur MCP pour un suivi précis de l'utilisation.",
                     "lien": "https://medium.com/snowflake/who-is-actually-using-your-snowflake-mcp-server-683a6cb543d7?utm_source=tldrdata",
                     "categorie": "Tutoriel"
-                }
-            ]
-        },
-        {
-            "date": "2026-11-09",
-            "articles": [
-                {
-                    "titre": "Entraînement sûr et efficace d'embeddings multi-époques",
-                    "resume": "Pinterest a amélioré la qualité de son classement Homefeed et les sauvegardes en ligne en dissociant l'optimisation des embeddings multi-époques du reste du modèle, évitant ainsi une dégradation. Des optimisations techniques ont aussi réduit les temps d'inactivité GPU.",
-                    "lien": "https://medium.com/pinterest-engineering/safe-and-efficient-multi-epoch-embedding-training-103bec2abc83?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Comment JetBrains a intégré des requêtes multi-bases de données dans DataGrip avec DuckDB",
-                    "resume": "JetBrains a ajouté la capacité de joindre des données de différentes bases (PostgreSQL, MySQL, MongoDB) en une seule requête dans DataGrip en intégrant DuckDB, jugé plus simple à implémenter qu'Apache Calcite.",
-                    "lien": "https://duckdb.org/2026/11/05/jetbrains-datagrip.html?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Comment Klaviyo a mis à l'échelle son analyse en simplifiant l'accès",
-                    "resume": "Klaviyo a fait évoluer sa plateforme d'analyse AI en centralisant le contexte métier, les métriques gouvernées et l'accès à l'entrepôt de données, réduisant ainsi la dépendance aux requêtes manuelles des analystes et assurant la cohérence des définitions.",
-                    "lien": "https://klaviyo.tech/how-klaviyo-scaled-analytics-by-getting-out-of-the-way-01836b9164f3?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Les composants de la mémoire d'un agent",
-                    "resume": "Anthropic décrit le 'rêve' de Claude, un processus où l'IA révise ses journaux de session passés pour corriger et enrichir sa mémoire, améliorant significativement ses performances sur des questions factuelles.",
-                    "lien": "https://www.anthropic.com/research/components-of-agent-memory?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Le côté humain de la couche sémantique : Traduire le sens des données entre les équipes",
-                    "resume": "Une couche sémantique efficace exige une compréhension humaine partagée des métriques. La gouvernance doit combiner définitions formelles, explications claires et exemples pour assurer une interprétation cohérente entre les équipes.",
-                    "lien": "https://moderndata101.substack.com/p/the-human-side-of-the-semantic-layer?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Le Navigateur de Plateforme de Produits de Données",
-                    "resume": "Tom De Wolf propose un modèle de maturité à quatre niveaux pour les plateformes de données self-service, visant à surmonter les obstacles à l'adoption du data mesh. Le niveau 3, où les produits de données sont provisionnés via une plateforme-as-a-product, est essentiel pour une propriété décentralisée évolutive.",
-                    "lien": "https://martinfowler.com/articles/data-product-platform-nav.html?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Votre LLM écrit du bon SQL. Ce n'est pas la même chose que du SQL sécurisé",
-                    "resume": "Les LLM générant du SQL précis peuvent exposer des données non autorisées en ignorant le contexte métier et les politiques d'accès. Une validation consciente des politiques est cruciale pour appliquer des restrictions avant exécution, prouvée efficace pour prévenir les fuites de données.",
-                    "lien": "https://www.infoworld.com/article/4244721/your-llm-writes-good-sql-thats-not-the-same-as-safe-sql.html?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Sortie d'Apache Spark 4.3.0",
-                    "resume": "Apache Spark 4.3.0 introduit le traitement d'état pour le mode temps réel de Structured Streaming (latence de ~100 ms), ajoute le SCD Type 2 Auto CDC aux pipelines déclaratifs, et enrichit son moteur SQL avec les jointures ASOF, JSON_TABLE et des optimisations pour petites charges.",
-                    "lien": "https://spark.apache.org/releases/spark-release-4-3-0.html?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Apache Hop 2.20 ajoute des pipelines Iceberg natifs et le traitement IA",
-                    "resume": "Apache Hop 2.20 intègre nativement la lecture/écriture Apache Iceberg sans Spark, la sortie Parquet partitionnée, de nouvelles transformations de qualité de données, des pipelines d'embeddings textuels, l'intégration pgvector, OpenLineage et un assistant IA optionnel.",
-                    "lien": "https://hop.apache.org/blog/2026/11/hop-2.20.0/?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Siglake : Un Lakehouse d'observabilité open-source basé sur Iceberg et DataFusion",
-                    "resume": "Siglake est un moteur d'observabilité open-source basé sur Rust qui ingère les logs et traces OpenTelemetry dans des tables Apache Parquet et Iceberg. Il utilise un WAL Arrow pour l'ingestion en streaming et DataFusion pour les requêtes SQL distribuées, offrant une ingestion rapide (>400k lignes/sec).",
-                    "lien": "https://github.com/siglake/siglake?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Nettoyage ou Rappel ? La dépendance à la connaissance dans le nettoyage de données par LLM",
-                    "resume": "Des chercheurs ont constaté que la performance des LLM pour le nettoyage de données dépend fortement de la familiarité des noms et des faits. Les modèles peuvent surécrire des valeurs valides avec des informations mémorisées et des benchmarks imparfaits peuvent récompenser des corrections erronées.",
-                    "lien": "https://arxiv.org/abs/2611.08106?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Comment nous avons construit le détecteur 'Zero-Shot' de la NASA pour les fuites de gaz depuis l'espace",
-                    "resume": "Le Daily Methane Digest du JPL de la NASA utilise un réseau U-Net, entraîné uniquement sur le méthane, pour détecter les fuites de gaz depuis l'espace en 24h au lieu de mois. Il peut cartographier d'autres gaz sans réentraînement et a identifié 157 panaches de méthane manqués par l'examen humain.",
-                    "lien": "https://towardsdatascience.com/how-we-built-nasas-zero-shot-detector-for-gas-leaks-from-space/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
                 }
             ]
         }
