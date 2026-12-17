@@ -1,6 +1,83 @@
 {
     "editions": [
         {
+            "date": "2026-12-17",
+            "articles": [
+                {
+                    "titre": "Du batch au streaming : réutilisation d'une méthodologie de migration à l'échelle de Meta",
+                    "resume": "Meta partage sa méthodologie pour migrer des pipelines de streaming en direct en faisant tourner l'ancien et le nouveau système en parallèle avec des résultats comparés.",
+                    "lien": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Un cadre pour l'anonymisation des données non structurées",
+                    "resume": "Meta a développé un cadre pour anonymiser les données d'entraînement d'IA non structurées en détectant les informations personnelles et en remplaçant les détails à haut risque par des données synthétiques.",
+                    "lien": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Piles de données modulaires : du monolithe au Data Mesh",
+                    "resume": "Whatnot a divisé sa plateforme de données monolithique en piles modulaires, réduisant le temps de déploiement de 45 % et augmentant la fiabilité des pipelines.",
+                    "lien": "https://www.whatnot.com/engineering/modular-data-stacks-from-data-monolith-to-data-mesh/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "L'export de votre data warehouse est une API de production non examinée",
+                    "resume": "Les exportations de data warehouse peuvent briser des services en direct ou fuiter des données sensibles. Traitez chaque consommateur opérationnel comme une API de production.",
+                    "lien": "https://robertsahlin.substack.com/p/your-warehouse-egress-is-an-unreviewed?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Votre stratégie de données ne repose pas sur une seule personne",
+                    "resume": "Plutôt que d'interdire les petites automatisations conçues par un seul ingénieur indispensable, les équipes doivent les transformer en infrastructure partagée lorsqu'elles deviennent critiques.",
+                    "lien": "https://seattledataguy.substack.com/p/your-data-strategy-is-not-a-single?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Revue du rapport 2026 sur les défis de l'expérimentation en ligne",
+                    "resume": "Une analyse du rapport de Booking.com met en lumière les tensions récurrentes entre vitesse et validité statistique, offrant des pistes pour améliorer la conception des expériences.",
+                    "lien": "https://www.statsig.com/blog/review-top-challenges-2026?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Quand utiliser les agents Apache Flink pour l'IA agentique sur les flux de données",
+                    "resume": "Apache Flink Agents corrèle en continu les évenements sur les flux de données, n'appelant les modèles d'IA que lorsque des motifs spécifiques émergent.",
+                    "lien": "https://www.kai-waehner.de/blog/2026/12/08/apache-flink-agents-ai-agents-data-streams/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Guide du nouveau contributeur PostgreSQL",
+                    "resume": "Ce guide accompagne les nouveaux contributeurs de PostgreSQL à travers le signalement de bugs, la révision de correctifs et la soumission de code, avec un plan d'apprentissage de 90 jours.",
+                    "lien": "https://joeconway.com/posts/2026/12/postgresql-new-contributor-guidebook/?utm_source=tldrdata",
+                    "categorie": "Tutoriel"
+                },
+                {
+                    "titre": "Prévision météo avec Hugging Face Transformers",
+                    "resume": "Le modèle WeatherNext 2 de Google DeepMind est disponible sur Hugging Face Transformers. Ce tutoriel montre comment générer des prévisions météo mondiales et affiner le modèle.",
+                    "lien": "https://huggingface.co/blog/huggingface/forecasting-weather-with-transformers?utm_source=tldrdata",
+                    "categorie": "Tutoriel"
+                },
+                {
+                    "titre": "Le plugin Superpowers nuit probablement à votre agent de code IA",
+                    "resume": "Des tests montrent que le plugin Superpowers a réduit le nombre de problèmes de code résolus par deux modèles d'IA sur trois tout en augmentant les coûts en jetons.",
+                    "lien": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "CleanBench : un benchmark du monde réel pour le nettoyage de données non supervisé",
+                    "resume": "CleanBench évalue le nettoyage automatisé de données à l'aide de 1 409 erreurs vérifiées. Les LLM surclassent les méthodes traditionnelles mais peinent encore à distinguer les vraies erreurs des valeurs inhabituelles valides.",
+                    "lien": "https://arxiv.org/html/2612.17791v1?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Réflexions préliminaires sur l'enquête salariale des professionnels de la donnée 2027",
+                    "resume": "Sur les 400 premières réponses à l'enquête salariale 2027, 95 % des professionnels ont utilisé l'IA au travail au cours des 30 derniers jours.",
+                    "lien": "https://www.brentozar.com/archive/2026/12/thoughts-from-the-2027-data-professional-salary-survey-so-far/?utm_source=tldrdata",
+                    "categorie": "News"
+                }
+            ]
+        },
+        {
             "date": "2026-12-14",
             "articles": [
                 {
@@ -689,83 +766,6 @@
                     "titre": "Alertes en Temps Réel dans Spark",
                     "resume": "UiPath a développé un système d'alertes en temps réel avec Spark Structured Streaming, capable d'évaluer 20 000 définitions d'alertes par minute sans rescanner les données source. La conception a permis de réduire la mémoire et les appels réseau grâce à une gestion optimisée de l'état.",
                     "lien": "https://engineering.uipath.com/real-time-alert-in-spark-64da2bd8dbed?utm_source=tldrdata",
-                    "categorie": "Tutoriel"
-                }
-            ]
-        },
-        {
-            "date": "2026-11-12",
-            "articles": [
-                {
-                    "titre": "Vérification des Faits à Grande Échelle chez Netflix",
-                    "resume": "Netflix a mis en place un nouveau système de vérification de l'exactitude des synopsis qui réduit les coûts de 52,4%, améliore le rappel des synopsis non factuels de 0,77 à 0,86 et aligne les explications machine à 82% avec le raisonnement humain.",
-                    "lien": "https://netflixtechblog.com/fact-checking-at-scale-building-a-more-accurate-and-efficient-synopsis-factuality-system-d7d85859d808?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Proposition de Pied de Page Modulaire Révisée pour Parquet",
-                    "resume": "Une nouvelle proposition Apache Parquet vise à remplacer les pieds de page Thrift monolithiques par des modules de métadonnées lisibles indépendamment. Cela rendrait les métadonnées de groupes de lignes optionnelles et permettrait de récupérer les métadonnées uniquement pour les colonnes pertinentes, réduisant ainsi les frais généraux.",
-                    "lien": "https://www.mail-archive.com/dev%40parquet.apache.org/msg28218.html?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Iceberg v4 : Champs de Statistiques Seules pour les Expressions de Partition",
-                    "resume": "Apache Iceberg v4 introduit des champs de statistiques seules pour stocker les métadonnées d'expressions dérivées sans matérialiser de colonnes supplémentaires. Cela permet une élagage de fichiers sensible aux expressions et des calculs basés uniquement sur les métadonnées grâce à un nouveau drapeau 'tight_stats'.",
-                    "lien": "https://github.com/apache/iceberg/pull/18405?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Comparaison des Modèles Fondateurs de Séries Temporelles (Timestral, t0, Tabby, Morpheus-2.0)",
-                    "resume": "Une comparaison des récents modèles fondateurs de séries temporelles sur GIFT-Eval montre que les trois meilleurs sont très proches, avec Timestral en tête sur CRPS et Morpheus sur MASE. L'amélioration serait largement due à l'entraînement.",
-                    "lien": "https://towardsdatascience.com/timestral-t0-tabby-and-morpheus-20-compared-on-gift-eval/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Le BI est-il mort ? La refonte de Hex pour l'ère des agents IA",
-                    "resume": "Le BI traditionnel perd de sa valeur face aux agents IA. L'avenir du BI réside dans la fourniture de données fiables, de contexte métier et de gouvernance pour permettre une analyse fiable avec n'importe quel agent IA.",
-                    "lien": "https://www.youtube.com/watch?v=qs2RvjjqMbo&utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Pourquoi les vendeurs Lakehouse et les clouds misent sur Postgres pour l'IA",
-                    "resume": "Des acquisitions majeures et des extensions de services par Databricks, Snowflake, Google, Amazon et Microsoft montrent un engagement fort envers PostgreSQL pour les applications d'IA. L'article analyse les raisons de ce choix stratégique et les implications.",
-                    "lien": "https://www.kai-waehner.de/blog/2026/11/10/why-lakehouse-vendors-and-clouds-bet-on-postgres-for-ai-applications/?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Le MCP sur données brutes est un retour à l'enfer d'Excel",
-                    "resume": "Connecter des agents IA directement aux systèmes opérationnels via MCP risque de recréer des analyses fragmentées. Une architecture fiable doit séparer l'ontologie métier d'une couche de précision pour maintenir l'entrepôt de données comme source unique de vérité.",
-                    "lien": "https://dlthub.com/blog/mcp-on-raw-data-is-excel-hell-again?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Skipper, le moteur de workflow d'Airbnb, passe en open source",
-                    "resume": "Airbnb a mis en open source Skipper, son moteur de workflow embarqué utilisé en production. Développé en Java/Kotlin, il gère la persistance de processus dans la base de données du service, sans cluster d'orchestration centralisé, et utilise des baux pour la haute disponibilité.",
-                    "lien": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "DBDelve : Un client de base de données léger en Rust et GPUI",
-                    "resume": "DBDelve est un client de base de données open source, développé en Rust et GPUI, offrant une alternative native et légère. Il supporte plusieurs bases de données SQL, l'autocomplétion, les plans de requête, l'édition de données et peut ouvrir des fichiers via DuckDB intégré.",
-                    "lien": "https://github.com/ShayanAbbas1/dbdelve?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Claude Data d'Anthropic pour les entrepôts de données",
-                    "resume": "Anthropic a lancé Claude Data (anciennement Claude Dashboards), permettant de poser des questions sur des entrepôts comme Redshift, BigQuery ou ClickHouse. En bêta, les équipes peuvent certifier des requêtes et partager des données en direct.",
-                    "lien": "https://claude.com/resources/articles/sheets-whiteboards-data?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "e-means : Surpassant k-means en dix fois moins d'époques",
-                    "resume": "Les chercheurs de Meta FAIR ont développé e-means, un algorithme de clustering par mini-lots utilisant des moyennes mobiles exponentielles. Il atteint une perte de clustering inférieure en 1,4-2,6 époques comparé aux 25 époques de k-means traditionnel, avec des accélérations GPU de 10 à 45x.",
-                    "lien": "https://arxiv.org/abs/2611.09501?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Qui utilise réellement votre serveur MCP Snowflake ?",
-                    "resume": "L'historique des requêtes Snowflake ne distingue pas les requêtes Snowsight de celles envoyées par des agents via un serveur MCP. L'article propose une solution consistant à attribuer une intégration de sécurité OAuth distincte à chaque serveur MCP pour un suivi précis de l'utilisation.",
-                    "lien": "https://medium.com/snowflake/who-is-actually-using-your-snowflake-mcp-server-683a6cb543d7?utm_source=tldrdata",
                     "categorie": "Tutoriel"
                 }
             ]
