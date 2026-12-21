@@ -1,6 +1,83 @@
 {
     "editions": [
         {
+            "date": "2026-12-21",
+            "articles": [
+                {
+                    "titre": "Comment nous avons construit un écosystème de données pour les agents IA",
+                    "resume": "L'équipe de Figma a créé Data OS, un dépôt Git de contexte métier et de compétences que les agents IA consultent de manière hiérarchique (personnel, équipe, organisation) pour valider leurs actions.",
+                    "lien": "https://www.figma.com/blog/how-we-built-a-data-ecosystem-for-ai-agents/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Ce que la suppression d'une base de données vectorielle m'a appris sur l'IA",
+                    "resume": "Un assistant documentaire a remplacé la recherche vectorielle par une navigation guidée par modèle à travers les plans de documents, améliorant la latence P99 tout en maintenant la qualité des réponses.",
+                    "lien": "https://www.techtarget.com/news/what-removing-a-vector-database-taught-me-about-ai/886073/?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Où Apache Spark perd du temps, et comment Apache DataFusion Comet le rattrape",
+                    "resume": "Apache DataFusion Comet accélère les requêtes Spark en exécutant des portions de plans physiques en code natif et colonnaire, offrant des gains de performance majeurs sur les ETL Iceberg.",
+                    "lien": "https://datafusion.apache.org/blog/2026/12/14/comet-spark-comparison/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Variant dans hudi-rs : Données semi-structurées sans JVM",
+                    "resume": "L'implémentation Rust de Hudi conserve la charge utile JSON d'origine tout en extrayant certains champs dans des colonnes Parquet typées pour optimiser les requêtes sans surcoût de parsing.",
+                    "lien": "https://hudi.apache.org/blog/2026/12/17/variant-in-hudi-rs?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Un guide pratique pour l'analyse des coûts BigQuery — Partie 1 : Qu'y a-t-il dans votre projet ?",
+                    "resume": "Walmart partage cinq requêtes SQL utilisant les métadonnées intégrées de BigQuery pour auditer le stockage, identifier les tables inutilisées et estimer les économies potentielles.",
+                    "lien": "https://medium.com/walmartglobaltech/a-practical-playbook-for-bigquery-cost-forensics-part-1-whats-in-your-project-3fad89bd05e4?utm_source=tldrdata",
+                    "categorie": "Tutoriel"
+                },
+                {
+                    "titre": "Ce que les ingénieurs logiciels comprennent mal à propos des données d'atelier",
+                    "resume": "L'intégration de codes de motif saisis par les opérateurs et le respect du temps réel des événements sont essentiels pour analyser correctement les arrêts de production sur une ligne de fabrication.",
+                    "lien": "https://hackernoon.com/what-software-engineers-get-wrong-about-factory-floor-data?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Évaluations de LLM en production pour les agents IA : des scores aux SLO",
+                    "resume": "Comment appliquer des scores de qualité sur des traces de production échantillonnées, calibrer un seuil de réussite et configurer des alertes pour surveiller la fiabilité des agents IA.",
+                    "lien": "https://www.honeycomb.io/blog/turn-llm-evals-in-production-into-slos?utm_source=tldrdata",
+                    "categorie": "Tutoriel"
+                },
+                {
+                    "titre": "Evan Czaplicki : Ramener SQL dans les années 90",
+                    "resume": "Acadia modernise SQL avec l'inférence de types, les fonctions réutilisables et les modules tout en préservant son modèle relationnel pour détecter les erreurs en amont.",
+                    "lien": "https://www.youtube.com/watch?v=O9XRIgwDbMw&utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "Présentation de Unity Ontology : la couche de contexte ouverte et gouvernée pour l'IA d'entreprise",
+                    "resume": "Databricks lance Unity Ontology, une couche de contexte open source combinant connaissances métier apprises et définitions vérifiées sous les permissions de Unity Catalog.",
+                    "lien": "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai?utm_source=tldrdata",
+                    "categorie": "News"
+                },
+                {
+                    "titre": "GeoPolars (Dépôt GitHub)",
+                    "resume": "GeoPolars intègre des types et opérations de données spatiales au sein de Polars, permettant aux analystes de filtrer et transformer des géométries directement dans les pipelines de dataframes.",
+                    "lien": "https://github.com/pola-rs/geopolars?utm_source=tldrdata",
+                    "categorie": "Tool"
+                },
+                {
+                    "titre": "Au-delà du MLP : Modélisation de séquences pour le classement des filtres de recherche chez Airbnb",
+                    "resume": "Airbnb a remplacé les agrégats de caractéristiques par un modèle séquentiel analysant l'historique des recherches et réservations pour classer les filtres selon la probabilité de conversion.",
+                    "lien": "https://airbnb.tech/ai-ml/beyond-the-mlp-sequence-modeling-for-search-filter-ranking/?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                },
+                {
+                    "titre": "Recommandation générative chez Netflix avec des identifiants sémantiques",
+                    "resume": "Netflix teste des identifiants sémantiques encodant les similarités de contenu, permettant aux LLM de recommander de nouveaux titres avec une précision accrue et des coûts d'entraînement réduits.",
+                    "lien": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?utm_source=tldrdata",
+                    "categorie": "Deep Dive"
+                }
+            ]
+        },
+        {
             "date": "2026-12-17",
             "articles": [
                 {
@@ -690,83 +767,6 @@
                     "resume": "Ce prototype sécurise les agents de données en analysant le SQL généré, résolvant les dépendances et évaluant les politiques CEL avant exécution. Cela permet d'appliquer des filtres de lignes précis, assurant que l'autorisation se base sur les dépendances réelles de la requête, et non seulement sur sa sortie apparente.",
                     "lien": "https://blog.gopenai.com/securing-enterprise-data-agents-with-policy-as-code-a-preflight-gate-for-multi-domain-sql-63d4dee0e7d4?utm_source=tldrdata",
                     "categorie": "Deep Dive"
-                }
-            ]
-        },
-        {
-            "date": "2026-11-16",
-            "articles": [
-                {
-                    "titre": "Comment Pinterest a Amélioré la Conformité de son Agent d'Analyse avec l'Ingénierie en Boucle",
-                    "resume": "Pinterest a développé une approche d'ingénierie en boucle pour améliorer la conformité de son agent d'analyse, qui ignorait parfois des étapes cruciales. Cette méthode, basée sur la proposition et le test de changements, a porté la conformité de 64% à 89,3%.",
-                    "lien": "https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "L'Avenir de la Science des Données et de l'Ingénierie Analytique chez Klaviyo",
-                    "resume": "Chez Klaviyo, l'IA génère analyses et code plus vite que l'humain ne peut les réviser. Les rôles de data science et d'ingénierie analytique fusionnent pour se concentrer sur la supervision de l'IA, la vérification de son travail et la mise en œuvre des résultats.",
-                    "lien": "https://klaviyo.tech/the-future-of-data-science-and-analytics-engineering-at-klaviyo-fa2c3af63e1b?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "Lire Moins, Résoudre Plus : Lecture Sparsée Efficace en Jetons pour Agents IA",
-                    "resume": "SparseRead est une couche de contrôle sans entraînement qui gère la quantité de données lues par les agents IA, réduisant la consommation de jetons et la latence sur divers modèles et charges de travail, sans modifier le modèle lui-même.",
-                    "lien": "https://arxiv.org/abs/2608.22237?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Une Gouvernance des Données Réellement Opérationnelle",
-                    "resume": "Cet article présente une approche de gouvernance des données \"as-code\" utilisant une pile open-source (MinIO, Postgres, Airflow 3, dbt, DataHub, etc.) pour automatiser et faire respecter les politiques de données, de la conformité au contrôle d'accès.",
-                    "lien": "https://blog.dataengineerthings.org/data-governance-that-actually-runs-103e4e916dd1?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Les Rôles de la Donnée ont-ils un Avenir ?",
-                    "resume": "L'article explore l'avenir des rôles data, suggérant que l'IA rend la production de données moins chère, tandis que l'interprétation et la responsabilité restent humaines. Un sondage montre une adoption quotidienne de l'IA par 80% des professionnels, mais des difficultés persistantes en modélisation.",
-                    "lien": "https://joereis.substack.com/p/do-data-roles-have-a-future?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "À Quel Point est-ce Ouvert ? Iceberg, Catalogues et Choix Utilisateur",
-                    "resume": "Les formats de table ouverts ne garantissent pas à eux seuls la portabilité d'un lakehouse Iceberg, car les catalogues peuvent créer des dépendances cachées. L'article propose une base communautaire autour du protocole de catalogue REST et d'Apache Polaris pour assurer une véritable interopérabilité.",
-                    "lien": "https://www.dataengineeringweekly.com/p/how-open-is-open-iceberg-catalogs?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Auto Ontology : Ancrer les Agents dans les Données d'Entreprise",
-                    "resume": "Auto Ontology de NVIDIA est un outil open-source qui convertit les métadonnées de base de données en un graphe sémantique. Il permet aux agents IA de générer des requêtes traçables et auditable en langage naturel, offrant une alternative plus fiable au text-to-SQL direct.",
-                    "lien": "https://github.com/NVIDIA/auto-ontology?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "db-branch (Dépôt GitHub)",
-                    "resume": "db-branch est un outil open-source auto-hébergé permettant de créer instantanément des copies isolées de bases de données MySQL et PostgreSQL. Il facilite les tests de requêtes, migrations et mises à jour sans affecter la production, avec des options de réinitialisation ou de suppression automatique.",
-                    "lien": "https://github.com/db-branch/db-branch?utm_source=tldrdata",
-                    "categorie": "Tool"
-                },
-                {
-                    "titre": "Les Pages Projet Redessinées de PyPI avec des Signaux de Sécurité plus Clairs sont en Ligne",
-                    "resume": "PyPI a mis à jour ses pages de paquets avec un onglet de sécurité affichant la provenance des fichiers et des alertes en cas d'informations manquantes ou incohérentes, facilitant l'évaluation des paquets malgré que l'origine vérifiée n'assure pas un code totalement sûr.",
-                    "lien": "https://blog.pypi.org/posts/2026-11-06-ui-updates-complete/?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "PostgreSQL 18.7, 17.12, 16.16, 15.20, 14.25 et 19 RC 2 sont Sortis !",
-                    "resume": "PostgreSQL a publié des correctifs pour toutes les branches supportées, résolvant 52 vulnérabilités de sécurité et plus de 140 bugs. PostgreSQL 14 est en fin de vie, un upgrade est recommandé. Les mises à jour sont généralement simples mais peuvent nécessiter des reconstructions d'index ou une nouvelle sauvegarde complète.",
-                    "lien": "https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442?utm_source=tldrdata",
-                    "categorie": "News"
-                },
-                {
-                    "titre": "À Quoi Ressemblent des Milliers de Conversations au Sein d'un Modèle de Langage",
-                    "resume": "Une étude a visualisé les représentations internes de milliers de conversations dans le modèle de langage Qwen, révélant des régions superposées influencées par la langue, le chinois étant distinct. Les visualisations montrent des motifs tout en masquant une grande partie de la complexité sous-jacente.",
-                    "lien": "https://operator0x.com/field-notes/qwen-conversation-state-space/?utm_source=tldrdata",
-                    "categorie": "Deep Dive"
-                },
-                {
-                    "titre": "Alertes en Temps Réel dans Spark",
-                    "resume": "UiPath a développé un système d'alertes en temps réel avec Spark Structured Streaming, capable d'évaluer 20 000 définitions d'alertes par minute sans rescanner les données source. La conception a permis de réduire la mémoire et les appels réseau grâce à une gestion optimisée de l'état.",
-                    "lien": "https://engineering.uipath.com/real-time-alert-in-spark-64da2bd8dbed?utm_source=tldrdata",
-                    "categorie": "Tutoriel"
                 }
             ]
         }
