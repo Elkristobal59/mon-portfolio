@@ -201,6 +201,7 @@
                         Projets <svg class="w-3 h-3 group-hover:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                     <div class="absolute right-0 mt-1 w-56 rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-2 space-y-0.5" style="background:rgba(20,20,25,0.95); border:1px solid var(--border-glass); backdrop-filter:blur(24px);">
+                        <a href="projet-resilience.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 text-white transition-colors">🛡️ Resilience AI</a>
                         <a href="projet-rag.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 text-white transition-colors">🤖 Assistant RAG V7</a>
                         <a href="projet-proxmox.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 text-white transition-colors">🏗️ Cloud Proxmox</a>
                         <a href="projet-immich.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 text-white transition-colors">🖥️ Cloud Immich</a>
@@ -235,6 +236,7 @@
     <div class="mobile-menu md:hidden" id="mobile-menu">
         <div class="flex flex-col p-6 gap-4">
             <a href="veille.html" class="text-lg font-bold" style="color:var(--accent-emerald);">📰 Veille TLDR</a>
+            <a href="projet-resilience.html" class="text-white font-medium text-lg">🛡️ Resilience AI</a>
             <a href="projet-rag.html" class="text-white font-medium text-lg">🤖 Assistant RAG V7</a>
             <a href="projet-proxmox.html" class="text-white font-medium text-lg">🏗️ Cloud Privé Proxmox</a>
             <!-- Retour des liens sociaux en Mobile -->
@@ -465,6 +467,20 @@
         </div>
 
         <div class="bento-grid">
+
+            <!-- RESILIENCE AI (Bento Large) -->
+            <a href="projet-resilience.html" class="bento-card bento-large group">
+                <div class="glow-orb" style="background:#f59e0b; top:-80px; right:-80px; opacity:0.15;"></div>
+                <div class="glow-orb" style="background:var(--accent-emerald); bottom:-100px; left:-100px; opacity:0.08;"></div>
+                <div class="bento-content">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-5 text-[10px] font-mono tracking-widest uppercase w-fit" style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); color:#f59e0b;">
+                        Nouveau · Offline-First
+                    </div>
+                    <div class="bento-icon">🛡️</div>
+                    <h3 class="bento-title">Resilience AI.</h3>
+                    <p class="bento-desc max-w-3xl">Architecture hybride IA &amp; savoirs hors ligne en 3 couches : Kiwix &amp; Kolibri 24/7 sur Proxmox, Ollama + Open WebUI RAG multi-collections calibré sur RTX 3060 (6 Go VRAM) et réplication air-gapped sur NAS, SSD terrain et HDD à froid.</p>
+                </div>
+            </a>
 
             <!-- RAG V7 (Bento Medium) -->
             <a href="projet-rag.html" class="bento-card bento-medium group">

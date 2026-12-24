@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resilience AI — Christopher Gilleron</title>
+    <meta name="description" content="Architecture hybride IA & savoirs hors ligne : Kiwix, Kolibri, Ollama, Open WebUI, RAG multi-collections et réplication sur supports autonomes.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg-deep:#050505;--bg-card:rgba(255,255,255,0.03);--border-glass:rgba(255,255,255,0.08);--border-glass-hover:rgba(255,255,255,0.15);--text-primary:#f0f0f0;--text-secondary:#8a8f98;--text-tertiary:#555a63;--accent-cyan:#00e5ff;--accent-emerald:#00ffab;--accent-cyan-dim:rgba(0,229,255,0.12);--accent-emerald-dim:rgba(0,255,171,0.12);--ease-out-strong:cubic-bezier(0.23,1,0.32,1);--project-color:#f59e0b;--project-color-dim:rgba(245,158,11,0.12);}
+        html{scroll-behavior:smooth;}body{background-color:var(--bg-deep);color:var(--text-primary);font-family:'Inter',sans-serif;opacity:0;transition:opacity 0.6s ease-out;-webkit-font-smoothing:antialiased;}body.loaded{opacity:1;}
+        .nav-blur{backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);background:rgba(5,5,5,0.75);border-bottom:1px solid var(--border-glass);}
+        .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-emerald));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;color:var(--bg-deep);flex-shrink:0;}
+        .nav-link{color:var(--text-secondary);transition:color 0.2s ease;font-size:0.875rem;font-weight:500;}.nav-link:hover{color:var(--text-primary);}
+        .glass-card{background:var(--bg-card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--border-glass);border-radius:20px;transition:border-color 0.25s ease-out;}.glass-card:hover{border-color:var(--border-glass-hover);}
+        .tag{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:3px 10px;font-size:0.72rem;color:var(--text-secondary);transition:border-color 0.2s ease,box-shadow 0.2s ease,color 0.2s ease;}.tag:hover{border-color:rgba(245,158,11,0.35);color:var(--project-color);box-shadow:0 0 20px rgba(245,158,11,0.15);}
+        .section-divider{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--border-glass),transparent);margin:3rem 0;}
+        #progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(to right,var(--project-color),var(--accent-emerald));z-index:100;width:0%;transition:width 0.1s ease-out;}
+        #back-to-top{position:fixed;bottom:30px;right:30px;width:44px;height:44px;background:rgba(5,5,5,0.8);border:1px solid var(--border-glass);backdrop-filter:blur(12px);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-primary);cursor:pointer;z-index:40;opacity:0;visibility:hidden;transition:opacity 0.3s ease-out,visibility 0.3s ease-out,transform 0.2s var(--ease-out-strong),border-color 0.2s ease;}
+        #back-to-top.show{opacity:1;visibility:visible;}#back-to-top:hover{transform:translateY(-3px);border-color:var(--project-color);color:var(--project-color);}#back-to-top:active{transform:scale(0.95);}
+        .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s var(--ease-out-strong),transform 0.7s var(--ease-out-strong);}.reveal.active{opacity:1;transform:translateY(0);}
+        .btn-hover{transition:transform 0.2s var(--ease-out-strong),box-shadow 0.2s ease;}.btn-hover:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3);}.btn-hover:active{transform:scale(0.97);}
+        .hamburger-line{display:block;width:20px;height:2px;background:var(--text-secondary);transition:transform 0.3s var(--ease-out-strong),opacity 0.2s ease;}
+        .hamburger.active .hamburger-line:nth-child(1){transform:translateY(6px) rotate(45deg);}.hamburger.active .hamburger-line:nth-child(2){opacity:0;}.hamburger.active .hamburger-line:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+        .mobile-menu{position:fixed;top:64px;left:0;right:0;bottom:0;background:rgba(5,5,5,0.95);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:45;transform:translateX(100%);opacity:0;visibility:hidden;pointer-events:none;transition:transform 0.35s var(--ease-out-strong),opacity 0.25s ease,visibility 0.35s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;}.mobile-menu.open{transform:translateX(0);opacity:1;visibility:visible;pointer-events:auto;}
+        @media(prefers-reduced-motion:reduce){.reveal{transition:opacity 0.3s ease;transform:none !important;}.reveal.active{opacity:1;}.mobile-menu{transition:opacity 0.2s ease,visibility 0.2s ease;transform:none !important;opacity:0;visibility:hidden;pointer-events:none;}.mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto;}}
+        .code-pill{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.72rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:1px 6px;color:#fcd34d;}
+    </style>
+</head>
+<body class="relative">
+    <div id="progress-bar"></div>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="nav-blur fixed top-0 left-0 right-0 z-50"><div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between"><a href="index.html" class="flex items-center gap-3 no-underline"><div class="avatar">CG</div><div class="flex flex-col"><span class="font-bold text-white hidden sm:block" style="font-size:0.9rem;">Christopher Gilleron</span><span class="text-[10px] hidden sm:block" style="color:var(--text-tertiary);">Data & IA Ops</span></div></a><div class="hidden md:flex items-center gap-3 lg:gap-5"><a href="index.html" class="nav-link">Accueil</a><div class="relative group"><button class="nav-link flex items-center gap-1 focus:outline-none py-2" style="color:var(--project-color);font-weight:600;">Projets <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg></button><div class="absolute right-0 mt-1 w-56 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-2 space-y-0.5" style="background:rgba(10,10,10,0.95);border:1px solid var(--border-glass);backdrop-filter:blur(20px);"><a href="projet-resilience.html" class="block px-3 py-2 rounded-lg text-xs font-semibold no-underline" style="color:var(--project-color);background:var(--project-color-dim);">🛡️ Resilience AI</a><a href="projet-rag.html" class="block px-3 py-2 rounded-lg text-xs font-medium hover:bg-white/5 transition-colors no-underline" style="color:var(--text-secondary);">🤖 Assistant RAG V7</a><a href="projet-proxmox.html" class="block px-3 py-2 rounded-lg text-xs font-medium hover:bg-white/5 transition-colors no-underline" style="color:var(--text-secondary);">🏗️ Cloud Privé Proxmox</a><a href="projet-immich.html" class="block px-3 py-2 rounded-lg text-xs font-medium hover:bg-white/5 transition-colors no-underline" style="color:var(--text-secondary);">🖥️ Cloud Immich & NAS</a><a href="projet-tesla.html" class="block px-3 py-2 rounded-lg text-xs font-medium hover:bg-white/5 transition-colors no-underline" style="color:var(--text-secondary);">⚡ Tesla Inventory Bot</a><a href="projet-chrisflix.html" class="block px-3 py-2 rounded-lg text-xs font-medium hover:bg-white/5 transition-colors no-underline" style="color:var(--text-secondary);">🍿 Chrisflix Media Hub</a><a href="projet-jedha.html" class="block px-3 py-2 rounded-lg text-xs font-medium hover:bg-white/5 transition-colors no-underline" style="color:var(--text-secondary);">📊 GDM Ticket Router</a><a href="projet-getaround.html" class="block px-3 py-2 rounded-lg text-xs font-medium hover:bg-white/5 transition-colors no-underline" style="color:var(--text-secondary);">🚗 GetAround Price Predictor</a><a href="projet-finance.html" class="block px-3 py-2 rounded-lg text-xs font-medium hover:bg-white/5 transition-colors no-underline" style="color:var(--text-secondary);">💰 Finance App</a></div></div><a href="veille.html" class="btn-hover text-xs font-semibold flex items-center gap-1 px-3 py-1 rounded-full no-underline" style="color:var(--accent-emerald);border:1px solid rgba(0,255,171,0.25);background:rgba(0,255,171,0.06);"><span>📰</span> TLDR</a><a href="https://github.com/Elkristobal59" target="_blank" rel="noopener noreferrer" class="btn-hover px-3 py-1 rounded-full text-xs font-medium no-underline" style="background:var(--accent-cyan-dim);border:1px solid rgba(0,229,255,0.25);color:var(--accent-cyan);">GitHub</a><a href="https://www.linkedin.com/in/christophergilleron/" target="_blank" rel="noopener noreferrer" class="btn-hover px-3 py-1 rounded-full text-xs font-medium no-underline" style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);color:#38bdf8;">LinkedIn</a></div><button class="hamburger md:hidden flex flex-col gap-1 p-2 focus:outline-none" aria-label="Menu" id="hamburger-btn"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></button></div></nav>
+    <div class="mobile-menu md:hidden" id="mobile-menu"><div class="flex flex-col p-6 gap-4"><a href="index.html" class="text-lg font-semibold no-underline" style="color:var(--text-primary);">Accueil</a><div class="border-t" style="border-color:var(--border-glass);"></div><p class="text-xs font-mono uppercase tracking-widest" style="color:var(--text-tertiary);">Projets</p><a href="projet-resilience.html" class="text-sm font-semibold no-underline" style="color:var(--project-color);">🛡️ Resilience AI</a><a href="projet-rag.html" class="text-sm no-underline" style="color:var(--text-secondary);">🤖 Assistant RAG V7</a><a href="projet-proxmox.html" class="text-sm no-underline" style="color:var(--text-secondary);">🏗️ Cloud Privé Proxmox</a><a href="projet-immich.html" class="text-sm no-underline" style="color:var(--text-secondary);">🖥️ Cloud Immich & NAS</a><a href="projet-tesla.html" class="text-sm no-underline" style="color:var(--text-secondary);">⚡ Tesla Inventory Bot</a><a href="projet-chrisflix.html" class="text-sm no-underline" style="color:var(--text-secondary);">🍿 Chrisflix Media Hub</a><a href="projet-jedha.html" class="text-sm no-underline" style="color:var(--text-secondary);">📊 GDM Ticket Router</a><a href="projet-getaround.html" class="text-sm no-underline" style="color:var(--text-secondary);">🚗 GetAround Price Predictor</a><a href="projet-finance.html" class="text-sm no-underline" style="color:var(--text-secondary);">💰 Finance App</a><div class="border-t" style="border-color:var(--border-glass);"></div><a href="veille.html" class="text-sm font-semibold no-underline" style="color:var(--accent-emerald);">📰 Veille TLDR</a><div class="flex gap-3 mt-4"><a href="https://github.com/Elkristobal59" target="_blank" class="px-4 py-2 rounded-full text-xs font-medium no-underline" style="background:var(--accent-cyan-dim);border:1px solid rgba(0,229,255,0.25);color:var(--accent-cyan);">GitHub</a><a href="https://www.linkedin.com/in/christophergilleron/" target="_blank" class="px-4 py-2 rounded-full text-xs font-medium no-underline" style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);color:#38bdf8;">LinkedIn</a></div></div></div>
+
+    <div class="max-w-4xl mx-auto px-6 pt-32 pb-28">
+        <a href="index.html" class="inline-flex items-center gap-2 text-sm transition-colors mb-10 no-underline" style="color:var(--text-tertiary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-tertiary)'">← Retour au portfolio</a>
+
+        <!-- Header -->
+        <header class="mb-16 reveal">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-6" style="background:var(--project-color-dim);border:1px solid rgba(245,158,11,0.25);">🛡️</div>
+            <div class="text-xs font-mono mb-3 tracking-widest uppercase" style="color:var(--project-color);">IA SOUVERAINE · HORS LIGNE · ARCHITECTURE HYBRIDE</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight" style="letter-spacing:-0.02em;">Resilience AI — Savoirs & IA Hors Ligne</h1>
+            <p class="text-lg leading-relaxed mb-8" style="color:var(--text-secondary);">
+                Conception d'une plateforme personnelle entièrement hors ligne dédiée à l'autonomie pratique : <b class="text-white">Survie / Bushcraft</b>, <b class="text-white">Secourisme / Médical</b>, <b class="text-white">Bricolage / Technique</b> et <b class="text-white">Éducation</b> — opérationnelle même sans connexion Internet.
+            </p>
+            <div class="flex flex-wrap gap-2">
+                <span class="tag">Ollama</span>
+                <span class="tag">Open WebUI</span>
+                <span class="tag">RAG Multi-Collections</span>
+                <span class="tag">Kiwix (.zim)</span>
+                <span class="tag">Kolibri</span>
+                <span class="tag">Docker</span>
+                <span class="tag">Proxmox VE</span>
+                <span class="tag">Python</span>
+                <span class="tag">pytest</span>
+            </div>
+        </header>
+
+        <!-- Indicateurs Clés -->
+        <section class="mb-20 reveal">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="glass-card p-6 text-center">
+                    <div class="text-3xl font-extrabold mb-2" style="color:var(--project-color);">3</div>
+                    <div class="text-xs" style="color:var(--text-secondary);">Couches hybrides (24/7, IA, secours à froid)</div>
+                </div>
+                <div class="glass-card p-6 text-center">
+                    <div class="text-3xl font-extrabold mb-2" style="color:var(--project-color);">4</div>
+                    <div class="text-xs" style="color:var(--text-secondary);">Collections RAG spécialisées &amp; isolées</div>
+                </div>
+                <div class="glass-card p-6 text-center">
+                    <div class="text-3xl font-extrabold mb-2" style="color:var(--project-color);">100%</div>
+                    <div class="text-xs" style="color:var(--text-secondary);">Local &amp; hors ligne (zéro télémétrie)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Hybride en 3 Couches -->
+        <section class="mb-20 reveal">
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3"><span style="color:var(--project-color);">🏗️</span> Architecture Hybride en 3 Couches</h2>
+            <p class="text-sm leading-relaxed mb-8" style="color:var(--text-secondary);">
+                Plutôt que de tout empiler sur une seule machine énergivore, le système sépare les savoirs statiques disponibles 24/7, l'inférence IA locale à la demande, et les copies de secours totalement indépendantes du réseau.
+            </p>
+            <div class="space-y-4">
+                <div class="glass-card p-6 flex flex-col sm:flex-row gap-5">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.2);">📚</div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <h3 class="text-white font-bold text-base">Couche 1 — Savoirs statiques 24/7 (Proxmox VE)</h3>
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full" style="color:var(--accent-cyan);background:var(--accent-cyan-dim);border:1px solid rgba(0,229,255,0.25);">Permanent</span>
+                        </div>
+                        <p class="text-sm leading-relaxed" style="color:var(--text-secondary);">
+                            Hébergement léger en continu sur serveur Proxmox : <b class="text-white">Kiwix-serve</b> diffuse les archives <span class="code-pill">.zim</span> (Wikipédia, Vikidia, WikiMed, iFixit…) montées en lecture seule (<span class="code-pill">:ro</span>), et <b class="text-white">Kolibri</b> fournit les parcours éducatifs enfants &amp; adultes avec base SQLite locale.
+                        </p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 flex flex-col sm:flex-row gap-5">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background:var(--project-color-dim);border:1px solid rgba(245,158,11,0.25);">🧠</div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <h3 class="text-white font-bold text-base">Couche 2 — Cerveau IA Local &amp; RAG (Poste GPU)</h3>
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full" style="color:var(--project-color);background:var(--project-color-dim);border:1px solid rgba(245,158,11,0.3);">À la demande</span>
+                        </div>
+                        <p class="text-sm leading-relaxed" style="color:var(--text-secondary);">
+                            <b class="text-white">Ollama natif Windows</b> (accélération CUDA sur RTX 3060 6 Go VRAM + 64 Go RAM) couplé à <b class="text-white">Open WebUI en Docker</b> configuré en <span class="code-pill">OFFLINE_MODE=true</span>. Chaque thème dispose de son propre Workspace, de son System Prompt et de sa collection RAG dédiée (<span class="code-pill">.epub</span>, <span class="code-pill">.pdf</span> texte, <span class="code-pill">.md</span>, <span class="code-pill">.txt</span>).
+                        </p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 flex flex-col sm:flex-row gap-5">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background:var(--accent-emerald-dim);border:1px solid rgba(0,255,171,0.25);">💾</div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <h3 class="text-white font-bold text-base">Couche 3 — Secours Hors-Ligne Total (3 profils)</h3>
+                            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full" style="color:var(--accent-emerald);background:var(--accent-emerald-dim);border:1px solid rgba(0,255,171,0.25);">Air-gapped</span>
+                        </div>
+                        <p class="text-sm leading-relaxed" style="color:var(--text-secondary);">
+                            Réplication automatisée vers un <b class="text-white">NAS Synology</b> (copie maître <span class="code-pill">nas</span>), un <b class="text-white">SSD 256 Go</b> résistant aux chocs pour le kit terrain (<span class="code-pill">ssd-compact</span>, marge ≥ 25 % libre) et un <b class="text-white">HDD 1 To</b> d'archive complète à froid (<span class="code-pill">hdd-full</span>, incluant archives complètes avec images et sauvegarde des modèles Ollama).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- Calibrage Matériel & Multi-Modèles -->
+        <section class="mb-20 reveal">
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3"><span style="color:var(--project-color);">⚡</span> Calibrage GPU (6 Go VRAM) &amp; Stratégie Multi-Modèles</h2>
+            <p class="text-sm leading-relaxed mb-8" style="color:var(--text-secondary);">
+                Faire tourner plusieurs LLM et un moteur d'embeddings sur 6 Go de VRAM demande un réglage fin : <span class="code-pill">OLLAMA_FLASH_ATTENTION=1</span>, cache KV quantifié en <span class="code-pill">q8_0</span>, parallélisme limité à <span class="code-pill">1</span> pour préserver la mémoire, embeddings exécutés <b class="text-white">100 % sur CPU</b> (<span class="code-pill">bge-m3-cpu</span> &amp; <span class="code-pill">qwen3-embedding-cpu</span>), et un script PowerShell <b class="text-white">Mode Survie</b> permettant de mettre en pause les workloads CUDA secondaires pour libérer 100 % de la VRAM.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="glass-card p-5">
+                    <div class="text-xs font-mono mb-1" style="color:var(--accent-cyan);">100 % GPU · MULTIMODAL</div>
+                    <h3 class="text-white font-bold text-base mb-1">qwen3.5:4b</h3>
+                    <p class="text-xs leading-relaxed" style="color:var(--text-secondary);">Réponses rapides au quotidien et analyse d'images (plantes, câblage, notices). Contexte étendu jusqu'à 16k tokens.</p>
+                </div>
+                <div class="glass-card p-5">
+                    <div class="text-xs font-mono mb-1" style="color:var(--project-color);">TECHNIQUE &amp; BRICOLAGE</div>
+                    <h3 class="text-white font-bold text-base mb-1">qwen3:8b</h3>
+                    <p class="text-xs leading-relaxed" style="color:var(--text-secondary);">Dépannage structuré en électricité, plomberie, mécanique et procédures techniques en français (<span class="code-pill">num_ctx: 8192</span>).</p>
+                </div>
+                <div class="glass-card p-5">
+                    <div class="text-xs font-mono mb-1" style="color:var(--accent-emerald);">SANTÉ · GARDE-FOUS STRICTS</div>
+                    <h3 class="text-white font-bold text-base mb-1">medgemma2</h3>
+                    <p class="text-xs leading-relaxed" style="color:var(--text-secondary);">Assistant premiers secours ancré sur la collection <span class="code-pill">medical/</span> à basse température (<span class="code-pill">0.1</span>) sans posologie inventée.</p>
+                </div>
+                <div class="glass-card p-5">
+                    <div class="text-xs font-mono mb-1 text-indigo-400">OFFLOAD GPU + 64 GO RAM</div>
+                    <h3 class="text-white font-bold text-base mb-1">gemma4:12b</h3>
+                    <p class="text-xs leading-relaxed" style="color:var(--text-secondary);">Raisonnement approfondi, pédagogie et synthèse multi-sources sur les corpus documentaires volumineux.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pipeline Documentaire Python -->
+        <section class="mb-20 reveal">
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3"><span style="color:var(--project-color);">⚙️</span> Pipeline Documentaire Automatisé (Python)</h2>
+            <p class="text-sm leading-relaxed mb-8" style="color:var(--text-secondary);">
+                Toute l'alimentation de la base de connaissances repose sur des scripts Python testés (<span class="code-pill">pytest</span>) avec suivi incrémental par empreinte cryptographique et modes <span class="code-pill">--dry-run</span> systématiques.
+            </p>
+            <div class="space-y-4">
+                <div class="glass-card p-5 flex gap-4">
+                    <span class="font-bold text-xl leading-none" style="color:var(--project-color);">1.</span>
+                    <div class="text-sm" style="color:var(--text-secondary);"><span class="text-white font-semibold block mb-1">Tri intelligent de l'Inbox (<span class="code-pill">sort_inbox.py</span>)</span> Classement automatique dans les 4 collections thématiques (<span class="code-pill">survive</span>, <span class="code-pill">medical</span>, <span class="code-pill">bricolage</span>, <span class="code-pill">education</span>), déduplication exacte par <b class="text-white">SHA-256</b>, et mise en quarantaine automatique des PDF scannés sans couche texte dans <span class="code-pill">a_ocr/</span> pour éviter toute indexation à vide.</div>
+                </div>
+                <div class="glass-card p-5 flex gap-4">
+                    <span class="font-bold text-xl leading-none" style="color:var(--project-color);">2.</span>
+                    <div class="text-sm" style="color:var(--text-secondary);"><span class="text-white font-semibold block mb-1">Indexation RAG Locale &amp; Incrémentale (<span class="code-pill">index_collections.py</span>)</span> Conversion à la volée des fichiers <span class="code-pill">.epub</span> en Markdown structuré par chapitres (format privilégié sans artefacts de mise en page). Refus volontaire d'indexer en direct sur un partage réseau SMB pour garantir rapidité et intégrité, avec suivi dans <span class="code-pill">manifest.json</span>.</div>
+                </div>
+                <div class="glass-card p-5 flex gap-4">
+                    <span class="font-bold text-xl leading-none" style="color:var(--project-color);">3.</span>
+                    <div class="text-sm" style="color:var(--text-secondary);"><span class="text-white font-semibold block mb-1">Réplication Multi-Supports (<span class="code-pill">sync_storage.py</span>)</span> Synchronisation par profils (<span class="code-pill">nas</span>, <span class="code-pill">ssd-compact</span>, <span class="code-pill">hdd-full</span>) avec vérification d'espace libre minimal et exclusion automatique des archives trop lourdes sur le kit terrain.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Garde-fous & Sécurité -->
+        <section class="mb-12 reveal pt-12" style="border-top:1px solid var(--border-glass);">
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3"><span style="color:var(--project-color);">🔒</span> Garde-fous Métier &amp; Sécurité</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="glass-card p-6">
+                    <div class="text-2xl mb-3">🩺</div>
+                    <h3 class="text-white font-bold mb-2">Sécurité Médicale Stricte</h3>
+                    <p class="text-sm leading-relaxed" style="color:var(--text-secondary);">Le profil <b class="text-white">Secourisme &amp; Médical</b> rappelle systématiquement les limites de l'auto-soin, priorise l'appel aux secours professionnels (15/112/18) et interdit toute posologie ou diagnostic inventé.</p>
+                </div>
+                <div class="glass-card p-6">
+                    <div class="text-2xl mb-3">🛡️</div>
+                    <h3 class="text-white font-bold mb-2">Hygiène &amp; Souveraineté</h3>
+                    <p class="text-sm leading-relaxed" style="color:var(--text-secondary);">Aucun dossier personnel n'est indexé. Open WebUI tourne en mode hors ligne strict sans télémétrie, aucun port n'est exposé sur Internet, et les accès distants passent uniquement par VPN privé (Tailscale) avec gestion des secrets hors disque.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="text-center py-12 mt-20" style="border-top:1px solid var(--border-glass);background:rgba(255,255,255,0.01);">
+        <p class="text-[10px] mb-2" style="color:var(--text-tertiary);">© 2026 Christopher Gilleron · Tous droits réservés</p>
+        <p class="text-[10px]" style="color:var(--text-secondary);">Développé avec passion à Lille · Hébergé sur Vercel</p>
+    </footer>
+
+    <div id="back-to-top" title="Retour en haut"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg></div>
+
+    <script>
+        function handleScroll(){const w=document.body.scrollTop||document.documentElement.scrollTop;const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById("progress-bar").style.width=(w/h)*100+"%";const b=document.getElementById("back-to-top");w>400?b.classList.add("show"):b.classList.remove("show");}
+        const revealObserver=new IntersectionObserver((entries,observer)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');observer.unobserve(e.target);}});},{threshold:0.1});
+        function initHamburger(){const btn=document.getElementById('hamburger-btn');const menu=document.getElementById('mobile-menu');if(!btn||!menu)return;btn.addEventListener('click',()=>{btn.classList.toggle('active');menu.classList.toggle('open');document.body.style.overflow=menu.classList.contains('open')?'hidden':'';});menu.querySelectorAll('a').forEach(l=>{l.addEventListener('click',()=>{btn.classList.remove('active');menu.classList.remove('open');document.body.style.overflow='';});});}
+        window.addEventListener('DOMContentLoaded',()=>{document.body.classList.add('loaded');window.addEventListener('scroll',handleScroll,{passive:true});document.getElementById('back-to-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));initHamburger();});
+    </script>
+</body>
+</html>
